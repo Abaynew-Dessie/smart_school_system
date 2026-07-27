@@ -1,0 +1,42 @@
+export const ROUTES = {
+  PUBLIC: {
+    HOME: '/',
+    ABOUT: '/about',
+    ACADEMICS: '/academics',
+    NEWS: '/news',
+    CONTACT: '/contact',
+    REGISTRATION: '/register',
+  },
+  AUTH: {
+    LOGIN: '/login',
+    FORGOT_PASSWORD: '/forgot-password',
+    RESET_PASSWORD: '/reset-password',
+  },
+  STUDENT: {
+    DASHBOARD: '/student/dashboard',
+    ACADEMICS: '/student/academics',
+    ATTENDANCE: '/student/attendance',
+    ASSIGNMENTS: '/student/assignments',
+    TIMETABLE: '/student/timetable',
+    MESSAGES: '/student/messages',
+    PROFILE: '/student/profile',
+  },
+  TEACHER: {
+    DASHBOARD: '/teacher/dashboard',
+    CLASSES: '/teacher/classes',
+    ATTENDANCE: '/teacher/attendance',
+    ASSIGNMENTS: '/teacher/assignments',
+    GRADES: '/teacher/grades',
+    MATERIALS: '/teacher/materials',
+    MESSAGES: '/teacher/messages',
+  },
+  ADMIN: {
+    DASHBOARD: '/admin/dashboard',
+    STUDENTS: '/admin/students',
+    TEACHERS: '/admin/teachers',
+    REGISTRATION: '/admin/registrations',
+    ACADEMICS: '/admin/academics',
+    REPORTS: '/admin/reports',
+    SETTINGS: '/admin/settings',
+  },
+};
