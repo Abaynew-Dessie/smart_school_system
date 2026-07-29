@@ -1,0 +1,51 @@
+.banner {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  padding: 24px 32px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-top: -40px;
+  position: relative;
+  z-index: 10;
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-right: 1px solid #e2e8f0;
+  padding-right: 16px;
+}
+
+.statItem:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.icon {
+  color: #0f172a;
+}
+
+.number {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.label {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+@media (max-width: 992px) {
+  .banner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .statItem {
+    border-right: none;
+  }
+}

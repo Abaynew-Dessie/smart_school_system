@@ -1,0 +1,72 @@
+.card {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 32px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.image {
+  width: 140px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.content {
+  flex: 1;
+}
+
+.badge {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.title {
+  font-size: 20px;
+  margin: 4px 0 12px 0;
+  color: #ffffff;
+}
+
+.text {
+  font-size: 14px;
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.role {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.moreBtn {
+  background-color: #f59e0b;
+  border: none;
+  color: #0f172a;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.moreBtn:hover {
+  background-color: #d97706;
+}

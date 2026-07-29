@@ -1,0 +1,144 @@
+.footer {
+  /* Force element to span full viewport width even inside constrained parents */
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+
+  background-color: #0f172a;
+  color: #cbd5e1;
+  padding: 48px 24px 24px 24px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr;
+  gap: 32px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.logoIcon {
+  width: 36px;
+  height: 36px;
+  background-color: #1e293b;
+  color: #f59e0b;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brandTitle {
+  margin: 0;
+  color: #ffffff;
+}
+
+.brandSub {
+  font-size: 10px;
+  color: #f59e0b;
+}
+
+.brandDescription {
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.colTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 16px 0;
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.linkList a {
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.linkList a:hover {
+  color: #ffffff;
+}
+
+.newsletterText {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+.newsletterInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: #ffffff;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+
+.subscribeBtn {
+  width: 100%;
+  background-color: #f59e0b;
+  border: none;
+  color: #0f172a;
+  height: 40px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.subscribeBtn:hover {
+  background-color: #d97706;
+}
+
+.bottomBar {
+  max-width: 1200px;
+  margin: 20px auto 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.legalLinks {
+  display: flex;
+  gap: 16px;
+}
+
+.legalLinks a {
+  color: #64748b;
+  text-decoration: none;
+}
+
+@media (max-width: 992px) {
+  .container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

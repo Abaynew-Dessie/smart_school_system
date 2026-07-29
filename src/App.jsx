@@ -1,18 +1,12 @@
 import React from 'react';
-import { BrowserRouter } from 'react-router-dom';
-import { AuthProvider } from './contexts/AuthContext';
-import { AppRoutes } from './routes';
-import { Toaster } from 'react-hot-toast';
+import LandingPage from './pages/public/LandingPage';
 
-export const App = () => {
+function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <AppRoutes />
-        <Toaster position="top-right" />
-      </AuthProvider>
-    </BrowserRouter>
+    <div>
+      <LandingPage />
+    </div>
   );
-};
+}
 
 export default App;
