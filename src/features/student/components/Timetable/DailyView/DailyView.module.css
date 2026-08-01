@@ -1,0 +1,149 @@
+.dailyCard {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 20px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.cardHeader h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.classCount {
+  font-size: 12px;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.timelineList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.timelineItem {
+  display: flex;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #2563eb;
+  border-radius: 8px;
+  padding: 16px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.timelineItem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.blue { border-left-color: #2563eb; }
+.green { border-left-color: #16a34a; }
+.amber { border-left-color: #d97706; }
+.purple { border-left-color: #9333ea; }
+.rose { border-left-color: #e11d48; }
+.emerald { border-left-color: #059669; }
+.orange { border-left-color: #ea580c; }
+.indigo { border-left-color: #4f46e5; }
+.pink { border-left-color: #db2777; }
+.cyan { border-left-color: #0891b2; }
+
+.timeCol {
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid #f1f5f9;
+  padding-right: 16px;
+}
+
+.periodLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.timeValue {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #0f172a;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.contentCol {
+  flex: 1;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.subjectRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.subjectName {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.codeBadge {
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.metaRow {
+  display: flex;
+  gap: 20px;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+@media (max-width: 640px) {
+  .timelineItem {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .timeCol {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 8px;
+  }
+  .contentCol {
+    padding-left: 0;
+  }
+}

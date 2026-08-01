@@ -3,6 +3,7 @@
   grid-template-columns: repeat(5, 1fr);
   gap: 16px;
   margin: 32px 0;
+  align-items: start;
 }
 
 .card {
@@ -42,6 +43,26 @@
   margin-bottom: 16px;
 }
 
+.details {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, margin 0.3s ease;
+  margin: 0;
+}
+
+.detailsOpen {
+  max-height: 200px;
+  margin-bottom: 12px;
+}
+
+.details p {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.5;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 12px;
+}
+
 .link {
   font-size: 13px;
   font-weight: 600;
@@ -50,6 +71,10 @@
   display: flex;
   align-items: center;
   gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
 }
 
 @media (max-width: 992px) {

@@ -1,0 +1,21 @@
+.pageLayout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.mainWrapper {
+  flex: 1;
+  margin-left: 250px;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  padding: 0;
+}
+
+.messagingWrapper {
+  display: flex;
+  width: 100%;
+}

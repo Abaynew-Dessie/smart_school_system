@@ -1,0 +1,102 @@
+.eventsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.eventCard {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+.eventImageHeader {
+  position: relative;
+  height: 140px;
+}
+
+.eventImageHeader img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eventDateBadge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 6px 12px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.eventDateBadge .month {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #0284c7;
+}
+
+.eventDateBadge .day {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.eventBody {
+  padding: 16px;
+}
+
+.eventBody h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+  color: #0f172a;
+}
+
+.eventInfoLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.eventButtons {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.registerBtn {
+  background: #0284c7;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: 1;
+}
+
+.calendarBtn {
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .eventsGrid { grid-template-columns: 1fr; }
+}
