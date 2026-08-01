@@ -1,9 +1,11 @@
 .navbar {
-  width: 100%;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   background-color: #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   position: sticky;
-  top: 35px; /* Sits directly below the fixed topbar */
+  top: 35px; 
   z-index: 100;
   box-sizing: border-box;
 }

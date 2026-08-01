@@ -7,7 +7,7 @@ export const Navbar = () => {
   return (
     <nav className={styles.navbar}>
       <div className={styles.container}>
-        <Link to="/" className={styles.brand}>
+        <Link to="/landing" className={styles.brand}>
           <div className={styles.logoIcon}>
             <GraduationCap size={24} />
           </div>
@@ -18,11 +18,11 @@ export const Navbar = () => {
         </Link>
 
         <ul className={styles.navLinks}>
-          <li><Link to="/" className={styles.navLink}>Home</Link></li>
+          <li><Link to="/landing" className={styles.navLink}>Home</Link></li>
           <li><Link to="/about" className={styles.navLink}>About Us</Link></li>
           <li><Link to="/academics" className={styles.navLink}>Academics <ChevronDown size={14} /></Link></li>
-          <li><Link to="/admissions" className={styles.navLink}>Admissions <ChevronDown size={14} /></Link></li>
-          <li><Link to="/student-life" className={styles.navLink}>Student Life <ChevronDown size={14} /></Link></li>
+          {/*<li><Link to="/admissions" className={styles.navLink}>Admissions <ChevronDown size={14} /></Link></li>*/}
+          {/*<li><Link to="/student-life" className={styles.navLink}>Student Life <ChevronDown size={14} /></Link></li>*/}
           <li><Link to="/news" className={styles.navLink}>News & Events <ChevronDown size={14} /></Link></li>
           <li><Link to="/contact" className={styles.navLink}>Contact</Link></li>
         </ul>
