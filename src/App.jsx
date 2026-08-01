@@ -1,6 +1,13 @@
 import React, { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 
+// Auth Pages
+import { Login } from './pages/registration/Login';
+import { Registration } from './pages/registration/Registration';
+
+// Teacher Pages
+import { TeacherPortal } from './pages/teacher/TeacherPortal';
+
 // Public Pages
 import { LandingPage } from './pages/public/LandingPage';
 import { AboutPage } from './features/public/pages/AboutPage/AboutPage';
@@ -41,6 +48,13 @@ function App() {
       <ScrollToTop />
 
       <Routes>
+        {/* Auth */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Registration />} />
+
+        {/* Teacher Portal */}
+        <Route path="/teacher/dashboard" element={<TeacherPortal />} />
+
         {/* Public */}
         <Route path="/landing" element={<LandingPage />} />
         <Route path="/about" element={<AboutPage />} />
