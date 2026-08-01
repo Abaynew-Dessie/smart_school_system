@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { GraduationCap, Phone, Mail, MapPin, Clock } from 'lucide-react';
 import styles from './Footer.module.css';
 
@@ -24,10 +25,8 @@ export const Footer = () => {
         <div>
           <h5 className={styles.colTitle}>Quick Links</h5>
           <ul className={styles.linkList}>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#academics">Academics</a></li>
-            <li><a href="#admissions">Admissions</a></li>
-            <li><a href="#student-life">Student Life</a></li>
+            <li><Link to="/about">About Us</Link></li>
+            <li><Link to="/academics">Academics</Link></li>
           </ul>
         </div>
 
@@ -41,7 +40,7 @@ export const Footer = () => {
           </ul>
         </div>
 
-        <div>
+        <div id="contact">
           <h5 className={styles.colTitle}>Contact Us</h5>
           <ul className={styles.linkList}>
             <li><MapPin size={14} /> 123 School St, City</li>

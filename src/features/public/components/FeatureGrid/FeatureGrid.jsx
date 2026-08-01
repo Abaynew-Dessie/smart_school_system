@@ -1,52 +1,47 @@
-import React from 'react';
-import { BookOpen, Users, Palette, Trophy, Globe, ArrowRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { BookOpen, Users, Palette, Trophy, Globe, ArrowRight, ArrowUp } from 'lucide-react';
+import { landingData } from '../../data/landingData';
 import styles from './FeatureGrid.module.css';
 
-const features = [
-  {
-    icon: BookOpen,
-    title: 'Academic Excellence',
-    text: 'Rigorous curriculum designed to challenge and inspire students.',
-  },
-  {
-    icon: Users,
-    title: 'Expert Faculty',
-    text: 'Dedicated teachers committed to providing student success.',
-  },
-  {
-    icon: Palette,
-    title: 'Holistic Development',
-    text: 'Focusing on mind, character, creativity, and leadership.',
-  },
-  {
-    icon: Trophy,
-    title: 'Modern Facilities',
-    text: 'State-of-the-art campus designed for practical learning.',
-  },
-  {
-    icon: Globe,
-    title: 'Global Perspective',
-    text: 'Preparing future global citizens with cultural empathy.',
-  },
-];
+const iconMap = {
+  bookOpen: BookOpen,
+  users: Users,
+  palette: Palette,
+  trophy: Trophy,
+  globe: Globe,
+};
 
 export const FeatureGrid = () => {
+  const [expandedId, setExpandedId] = useState(null);
+
+  const toggleExpand = (id) => {
+    setExpandedId((prev) => (prev === id ? null : id));
+  };
+
   return (
     <div className={styles.grid}>
-      {features.map((item, idx) => {
-        const Icon = item.icon;
+      {landingData.features.map((item, idx) => {
+        const Icon = iconMap[item.icon];
+        const isExpanded = expandedId === item.id;
         return (
-          <div key={idx} className={styles.card}>
+          <div key={idx} className={`${styles.card} ${isExpanded ? styles.expanded : ''}`}>
             <div>
               <div className={styles.iconWrapper}>
                 <Icon size={20} />
               </div>
               <h4 className={styles.title}>{item.title}</h4>
               <p className={styles.text}>{item.text}</p>
+              <div className={`${styles.details} ${isExpanded ? styles.detailsOpen : ''}`}>
+                <p>{item.details}</p>
+              </div>
             </div>
-            <a href="#learn-more" className={styles.link}>
-              Learn More <ArrowRight size={12} />
-            </a>
+            <button
+              className={styles.link}
+              onClick={() => toggleExpand(item.id)}
+              aria-expanded={isExpanded}
+            >
+              {isExpanded ? 'Show Less' : 'Learn More'} {isExpanded ? <ArrowUp size={12} /> : <ArrowRight size={12} />}
+            </button>
           </div>
         );
       })}

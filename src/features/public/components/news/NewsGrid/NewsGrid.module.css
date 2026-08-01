@@ -1,0 +1,109 @@
+.newsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.newsCard {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.cardImageWrapper {
+  position: relative;
+  height: 160px;
+}
+
+.cardImageWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #ffffff;
+}
+
+.badge.academic { background: #0284c7; }
+.badge.sports { background: #16a34a; }
+.badge.events { background: #9333ea; }
+
+.cardBody {
+  padding: 16px;
+}
+
+.cardDate {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.cardBody h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 8px 0;
+  line-height: 1.3;
+}
+
+.cardBody p {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 12px;
+}
+
+.authorInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.authorInfo img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.authorInfo span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.cardStats {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.cardStats span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 992px) {
+  .newsGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .newsGrid { grid-template-columns: 1fr; }
+}
