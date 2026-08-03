@@ -1,0 +1,63 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.iconWrapper {
+  background: #f8fafc;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.blueIcon { color: #2563eb; }
+.greenIcon { color: #16a34a; }
+.amberIcon { color: #d97706; }
+.purpleIcon { color: #9333ea; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.successBadge { background: #f0fdf4; color: #16a34a; }
+.warningBadge { background: #fffbeb; color: #d97706; }
+
+.count {
+  margin: 0 0 2px 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.subtitle {
+  margin: 4px 0 0 0;
+  font-size: 11px;
+  color: #94a3b8;
+}
