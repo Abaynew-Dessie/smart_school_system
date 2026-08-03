@@ -8,6 +8,16 @@ import { Registration } from './pages/registration/Registration';
 // Teacher Pages
 import { TeacherPortal } from './pages/teacher/TeacherPortal';
 
+// Admin Pages
+import { AdminDashboardPage } from './features/admin/pages/AdminDashboardPage/AdminDashboardPage';
+import { AdminStudentsPage } from './features/admin/pages/AdminStudentsPage/AdminStudentsPage';
+import { AdminTeachersPage } from './features/admin/pages/AdminTeachersPage/AdminTeachersPage';
+import { AdminRegistrationPage } from './features/admin/pages/AdminRegistrationPage/AdminRegistrationPage';
+import { AdminAcademicsPage } from './features/admin/pages/AdminAcademicsPage/AdminAcademicsPage';
+import { AdminNoticeboardPage } from './features/admin/pages/AdminNoticeboardPage/AdminNoticeboardPage';
+import { AdminReportsPage } from './features/admin/pages/AdminReportsPage/AdminReportsPage';
+import { AdminSettingsPage } from './features/admin/pages/AdminSettingsPage/AdminSettingsPage';
+
 // Public Pages
 import { LandingPage } from './pages/public/LandingPage';
 import { AboutPage } from './features/public/pages/AboutPage/AboutPage';
@@ -54,6 +64,16 @@ function App() {
 
         {/* Teacher Portal */}
         <Route path="/teacher/dashboard" element={<TeacherPortal />} />
+
+        {/* Admin Portal */}
+        <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
+        <Route path="/admin/students" element={<AdminStudentsPage />} />
+        <Route path="/admin/teachers" element={<AdminTeachersPage />} />
+        <Route path="/admin/registration" element={<AdminRegistrationPage />} />
+        <Route path="/admin/academics" element={<AdminAcademicsPage />} />
+        <Route path="/admin/noticeboard" element={<AdminNoticeboardPage />} />
+        <Route path="/admin/reports" element={<AdminReportsPage />} />
+        <Route path="/admin/settings" element={<AdminSettingsPage />} />
 
         {/* Public */}
         <Route path="/landing" element={<LandingPage />} />
