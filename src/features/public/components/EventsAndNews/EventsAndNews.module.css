@@ -1,32 +1,32 @@
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 32px;
 }
 
 .card {
   background-color: #ffffff;
   border-radius: 12px;
   border: 1px solid #e2e8f0;
-  padding: 24px;
+  padding: 32px;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 28px;
 }
 
 .title {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 700;
   color: #0f172a;
   margin: 0;
 }
 
 .viewAll {
-  font-size: 13px;
+  font-size: 14px;
   color: #d97706;
   font-weight: 600;
   text-decoration: none;
@@ -35,69 +35,71 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 }
 
 .eventItem {
   display: flex;
-  gap: 16px;
+  gap: 20px;
   align-items: center;
 }
 
 .dateBox {
   background-color: #f1f5f9;
-  border-radius: 8px;
-  padding: 8px 12px;
+  border-radius: 10px;
+  padding: 14px 20px;
   text-align: center;
-  min-width: 60px;
+  min-width: 76px;
 }
 
 .month {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: #64748b;
   text-transform: uppercase;
 }
 
 .day {
-  font-size: 20px;
+  font-size: 28px;
   font-weight: 700;
   color: #0f172a;
-  line-height: 1;
+  line-height: 1.1;
 }
 
 .meta {
   display: flex;
   gap: 16px;
-  font-size: 13px;
+  font-size: 14px;
   color: #64748b;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 .newsItem {
   display: flex;
-  gap: 16px;
+  gap: 20px;
   align-items: center;
 }
 
 .newsThumb {
-  width: 60px;
-  height: 60px;
-  border-radius: 8px;
+  width: 76px;
+  height: 76px;
+  border-radius: 10px;
   object-fit: cover;
+  flex-shrink: 0;
 }
 
 .newsTitle {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: #0f172a;
   margin: 0;
+  line-height: 1.4;
 }
 
 .newsDate {
-  font-size: 13px;
+  font-size: 14px;
   color: #94a3b8;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 @media (max-width: 768px) {

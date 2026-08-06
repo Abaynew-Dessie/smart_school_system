@@ -67,36 +67,6 @@
   margin-bottom: 6px;
 }
 
-.eventButtons {
-  display: flex;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.registerBtn {
-  background: #0284c7;
-  color: #ffffff;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  flex: 1;
-}
-
-.calendarBtn {
-  background: transparent;
-  border: 1px solid #cbd5e1;
-  color: #334155;
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  flex: 1;
-}
-
 @media (max-width: 640px) {
   .eventsGrid { grid-template-columns: 1fr; }
 }

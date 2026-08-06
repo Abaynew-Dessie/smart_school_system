@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { academicsData } from '../../data/academicsData';
 
 import { AcademicApproach } from '../../components/Academics/AcademicApproach/AcademicApproach';
@@ -17,7 +17,9 @@ export const AcademicsPage = () => {
       <section className={styles.heroBanner}>
         <div className={styles.bannerContainer}>
           <nav className={styles.breadcrumb}>
-            <Link to="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link> <ChevronRight size={14} /> <span>Academics</span>
+            <Link to="/landing" className={styles.backLink}>
+              <ArrowLeft size={14} /> Back to Home
+            </Link>
           </nav>
           <h1 className={styles.pageTitle}>{academicsData.hero.title}</h1>
           <p className={styles.pageSubtitle}>{academicsData.hero.subtitle}</p>

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, ArrowLeft, Cpu, Code2, Wrench, ShieldCheck, Check } from 'lucide-react';
+import { ArrowLeft, Cpu, Code2, Wrench, ShieldCheck, Check } from 'lucide-react';
 import { academicsData } from '../../data/academicsData';
+import { AnimatedCounter } from '../../components/AnimatedCounter/AnimatedCounter';
 import styles from './ComputerLabsPage.module.css';
 
 const featureIcons = [Cpu, Code2, Wrench, ShieldCheck];
@@ -14,11 +15,9 @@ export const ComputerLabsPage = () => {
       <section className={styles.heroBanner}>
         <div className={styles.bannerContainer}>
           <nav className={styles.breadcrumb}>
-            <Link to="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link>
-            <ChevronRight size={14} />
-            <Link to="/academics" style={{ color: 'inherit', textDecoration: 'none' }}>Academics</Link>
-            <ChevronRight size={14} />
-            <span>Computer Labs</span>
+            <Link to="/landing" className={styles.backLink}>
+              <ArrowLeft size={14} /> Back to Home
+            </Link>
           </nav>
           <h1 className={styles.pageTitle}>{computerLabs.hero.title}</h1>
           <p className={styles.pageSubtitle}>{computerLabs.hero.subtitle}</p>
@@ -42,7 +41,7 @@ export const ComputerLabsPage = () => {
         <section className={styles.statsRow}>
           {computerLabs.stats.map((stat, idx) => (
             <div key={idx} className={styles.statCard}>
-              <div className={styles.statNumber}>{stat.number}</div>
+              <div className={styles.statNumber}><AnimatedCounter value={stat.number} /></div>
               <div className={styles.statLabel}>{stat.label}</div>
             </div>
           ))}

@@ -6,6 +6,17 @@
 }
 .bannerContainer { max-width: 1200px; margin: 0 auto; }
 .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #cbd5e1; margin-bottom: 16px; }
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f59e0b;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.backLink:hover { color: #ffffff; }
 .pageTitle { font-size: 38px; font-weight: 700; margin: 0 0 12px 0; }
 .pageSubtitle { font-size: 16px; color: #cbd5e1; max-width: 650px; margin: 0; }
 .mainContainer { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px 24px; }

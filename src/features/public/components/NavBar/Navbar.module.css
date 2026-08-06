@@ -5,7 +5,7 @@
   background-color: #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   position: sticky;
-  top: 35px; 
+  top: 0;
   z-index: 100;
   box-sizing: border-box;
 }
@@ -75,6 +75,33 @@
 
 .navLink:hover {
   color: #0284c7;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.loginBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #0f172a;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1px solid #0f172a;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.loginBtn:hover {
+  background-color: #f59e0b;
+  border-color: #f59e0b;
+  color: #0f172a;
 }
 
 .applyBtn {
