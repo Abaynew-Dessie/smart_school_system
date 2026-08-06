@@ -1,12 +1,11 @@
 import React from 'react';
-import { Edit2, UserX, UserCheck, ArrowRightLeft } from 'lucide-react';
+import { Edit2, UserX, UserCheck } from 'lucide-react';
 import styles from './StudentTable.module.css';
 
 export const StudentTable = ({
   students,
   onEdit,
   onToggleStatus,
-  onTransfer,
   selectedIds,
   onSelectRow,
   onSelectAll
@@ -29,6 +28,7 @@ export const StudentTable = ({
             <th>Student Name</th>
             <th>Class / Section</th>
             <th>Guardian Info</th>
+            <th>Monthly Fee Status</th>
             <th>Status</th>
             <th className={styles.actionHeader}>Actions</th>
           </tr>
@@ -38,7 +38,6 @@ export const StudentTable = ({
             students.map((std) => {
               const isSelected = selectedIds.includes(std.id);
               const isDisabled = std.status === 'Disabled';
-              const isTransferred = std.status === 'Transferred';
 
               return (
                 <tr key={std.id} className={isSelected ? styles.selectedRow : ''}>
@@ -68,6 +67,11 @@ export const StudentTable = ({
                     </div>
                   </td>
                   <td>
+                    <span className={`${styles.feeBadge} ${styles[std.monthlyFeeStatus]}`}>
+                      {std.monthlyFeeStatus}
+                    </span>
+                  </td>
+                  <td>
                     <span className={`${styles.statusBadge} ${styles[std.status]}`}>
                       {std.status}
                     </span>
@@ -89,15 +93,6 @@ export const StudentTable = ({
                       >
                         {isDisabled ? <UserCheck size={14} className={styles.greenIcon} /> : <UserX size={14} className={styles.redIcon} />}
                       </button>
-
-                      <button
-                        className={styles.iconBtn}
-                        title="Transfer Student"
-                        onClick={() => onTransfer(std)}
-                        disabled={isTransferred}
-                      >
-                        <ArrowRightLeft size={14} />
-                      </button>
                     </div>
                   </td>
                 </tr>
@@ -105,7 +100,7 @@ export const StudentTable = ({
             })
           ) : (
             <tr>
-              <td colSpan="7" className={styles.emptyState}>
+              <td colSpan="8" className={styles.emptyState}>
                 No student records found matching the active filters.
               </td>
             </tr>

@@ -1,4 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
+
+// Hooks
+import { usePersistentState } from '../../../../hooks/usePersistentState';
 
 // Data
 import { reportCategories, initialExportHistory } from '../../data/adminReportsData';
@@ -11,11 +14,12 @@ import { AdminHeader } from '../../components/AdminHeader/AdminHeader';
 // Components
 import { ReportGeneratorCard } from '../../components/Reports/ReportGeneratorCard/ReportGeneratorCard';
 import { ExportHistoryTable } from '../../components/Reports/ExportHistoryTable/ExportHistoryTable';
+import { downloadReport } from '../../components/Reports/reportExport';
 
 import styles from './AdminReportsPage.module.css';
 
 export const AdminReportsPage = () => {
-  const [history, setHistory] = useState(initialExportHistory);
+  const [history, setHistory] = usePersistentState('admin-report-history', initialExportHistory);
 
   const handleGenerate = (reportData) => {
     const newEntry = {
@@ -26,6 +30,12 @@ export const AdminReportsPage = () => {
       status: "Ready"
     };
     setHistory((prev) => [newEntry, ...prev]);
+  };
+
+  const handleDownload = (item) => downloadReport(item);
+
+  const handleRemoveReport = (id) => {
+    setHistory((prev) => prev.filter((r) => r.id !== id));
   };
 
   return (
@@ -57,7 +67,11 @@ export const AdminReportsPage = () => {
           </div>
 
           {/* Export History Section */}
-          <ExportHistoryTable history={history} />
+          <ExportHistoryTable
+            history={history}
+            onDownload={handleDownload}
+            onRemove={handleRemoveReport}
+          />
         </main>
       </div>
     </div>

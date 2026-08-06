@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
 // Data
-import { initialNoticeboardData, audienceOptions } from '../../data/adminNoticeboardData';
+import { audienceOptions, visibilityOptions } from '../../data/adminNoticeboardData';
+import { useNotices, noticesStore } from '../../data/noticesStore';
 import { adminDashboardData } from '../../data/adminDashboardData';
 
 // Shared Layout
@@ -16,9 +17,10 @@ import { Plus, Search } from 'lucide-react';
 import styles from './AdminNoticeboardPage.module.css';
 
 export const AdminNoticeboardPage = () => {
-  const [notices, setNotices] = useState(initialNoticeboardData);
+  const notices = useNotices();
   const [searchQuery, setSearchQuery] = useState('');
   const [audienceFilter, setAudienceFilter] = useState('All Filter');
+  const [visibilityFilter, setVisibilityFilter] = useState('All Filter');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Sorting & Filtering
@@ -29,24 +31,26 @@ export const AdminNoticeboardPage = () => {
         n.content.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesAudience =
         audienceFilter === 'All Filter' || n.targetAudience === audienceFilter;
+      const matchesVisibility =
+        visibilityFilter === 'All Filter' || n.visibility === visibilityFilter;
 
-      return matchesSearch && matchesAudience;
+      return matchesSearch && matchesAudience && matchesVisibility;
     })
     .sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
 
   // Actions
   const handleTogglePin = (id) => {
-    setNotices((prev) =>
+    noticesStore.setNotices((prev) =>
       prev.map((n) => (n.id === id ? { ...n, isPinned: !n.isPinned } : n))
     );
   };
 
   const handleDeleteNotice = (id) => {
-    setNotices((prev) => prev.filter((n) => n.id !== id));
+    noticesStore.setNotices((prev) => prev.filter((n) => n.id !== id));
   };
 
   const handlePublishNotice = (newNotice) => {
-    setNotices((prev) => [newNotice, ...prev]);
+    noticesStore.setNotices((prev) => [newNotice, ...prev]);
     setIsModalOpen(false);
   };
 
@@ -65,7 +69,7 @@ export const AdminNoticeboardPage = () => {
           <div className={styles.headerRow}>
             <div>
               <h2>School Notice Board & Announcements</h2>
-              <p>Post announcements to students, faculty, or parents and pin urgent notifications.</p>
+              <p>Post public announcements for the landing page or private notices for students and teachers.</p>
             </div>
 
             <button className={styles.addBtn} onClick={() => setIsModalOpen(true)}>
@@ -84,6 +88,16 @@ export const AdminNoticeboardPage = () => {
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
+
+            <select
+              value={visibilityFilter}
+              onChange={(e) => setVisibilityFilter(e.target.value)}
+            >
+              <option value="All Filter">All Visibilities</option>
+              {visibilityOptions.map((opt) => (
+                <option key={opt} value={opt}>{opt}</option>
+              ))}
+            </select>
 
             <select
               value={audienceFilter}
@@ -115,6 +129,7 @@ export const AdminNoticeboardPage = () => {
           {/* Modal */}
           {isModalOpen && (
             <CreateNoticeModal
+              defaultPublisher={adminDashboardData.adminInfo.name}
               onClose={() => setIsModalOpen(false)}
               onPublish={handlePublishNotice}
             />

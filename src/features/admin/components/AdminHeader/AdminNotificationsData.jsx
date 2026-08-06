@@ -5,26 +5,21 @@ import {
   Megaphone,
   BarChart3,
 } from "lucide-react";
-import { initialRegistrationData } from "../../data/adminRegistrationData";
 
-const pendingRegistrationCount = initialRegistrationData.filter(
-  (app) => app.status === "Pending"
-).length;
+export const buildPendingRegistrationNotification = (pendingCount) =>
+  pendingCount > 0
+    ? {
+        id: "reg-pending",
+        title: `${pendingCount} pending registration${pendingCount > 1 ? "s" : ""}`,
+        description: "New student applications awaiting review",
+        time: "Just now",
+        type: "registration",
+        route: "/admin/registration",
+        unread: true,
+      }
+    : null;
 
 export const initialAdminNotifications = [
-  ...(pendingRegistrationCount > 0
-    ? [
-        {
-          id: "reg-pending",
-          title: `${pendingRegistrationCount} pending registration${pendingRegistrationCount > 1 ? "s" : ""}`,
-          description: "New student applications awaiting review",
-          time: "Just now",
-          type: "registration",
-          route: "/admin/registration",
-          unread: true,
-        },
-      ]
-    : []),
   {
     id: 1,
     title: "New registration submitted",

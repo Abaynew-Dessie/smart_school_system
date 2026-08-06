@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 
+// Hooks
+import { usePersistentState } from '../../../../hooks/usePersistentState';
+
 // Data
 import { initialAdminStudentsData, gradeOptions } from '../../data/adminStudentsData';
 import { adminDashboardData } from '../../data/adminDashboardData';
@@ -17,17 +20,17 @@ import { Search, UserPlus, Award } from 'lucide-react';
 import styles from './AdminStudentsPage.module.css';
 
 export const AdminStudentsPage = () => {
-  const [students, setStudents] = useState(initialAdminStudentsData);
+  const [students, setStudents] = usePersistentState('admin-students', initialAdminStudentsData);
   const [searchQuery, setSearchQuery] = useState('');
   const [gradeFilter, setGradeFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
+  const [feeFilter, setFeeFilter] = useState('All');
   const [selectedIds, setSelectedIds] = useState([]);
 
   // Modals
   const [formModalStudent, setFormModalStudent] = useState(null); // null = add, object = edit
   const [isFormModalOpen, setIsFormModalOpen] = useState(false);
-  const [actionModalMode, setActionModalMode] = useState(null); // 'promote' | 'transfer'
-  const [transferTargetStudent, setTransferTargetStudent] = useState(null);
+  const [actionModalMode, setActionModalMode] = useState(null); // 'promote'
 
   // Filter Logic
   const filteredStudents = students.filter((std) => {
@@ -38,8 +41,12 @@ export const AdminStudentsPage = () => {
 
     const matchesGrade = gradeFilter === 'All' || std.grade === gradeFilter;
     const matchesStatus = statusFilter === 'All' || std.status === statusFilter;
+    const matchesFee =
+      feeFilter === 'All' ||
+      (feeFilter === 'Paid' && std.monthlyFeeStatus === 'Paid') ||
+      (feeFilter === 'Unpaid' && std.monthlyFeeStatus !== 'Paid');
 
-    return matchesSearch && matchesGrade && matchesStatus;
+    return matchesSearch && matchesGrade && matchesStatus && matchesFee;
   });
 
   // Table Selection Handlers
@@ -78,6 +85,7 @@ export const AdminStudentsPage = () => {
         ...formData,
         id: `std-${Date.now()}`,
         status: 'Active',
+        monthlyFeeStatus: 'Pending',
         enrollmentDate: new Date().toISOString().split('T')[0]
       };
       setStudents((prev) => [newStd, ...prev]);
@@ -97,16 +105,8 @@ export const AdminStudentsPage = () => {
         )
       );
       setSelectedIds([]);
-    } else if (actionModalMode === 'transfer') {
-      // Transfer
-      setStudents((prev) =>
-        prev.map((s) =>
-          s.id === transferTargetStudent.id ? { ...s, status: 'Transferred' } : s
-        )
-      );
     }
     setActionModalMode(null);
-    setTransferTargetStudent(null);
   };
 
   return (
@@ -171,7 +171,12 @@ export const AdminStudentsPage = () => {
                 <option value="All">All Statuses</option>
                 <option value="Active">Active</option>
                 <option value="Disabled">Disabled</option>
-                <option value="Transferred">Transferred</option>
+              </select>
+
+              <select value={feeFilter} onChange={(e) => setFeeFilter(e.target.value)}>
+                <option value="All">All Fee Statuses</option>
+                <option value="Paid">Paid</option>
+                <option value="Unpaid">Unpaid</option>
               </select>
             </div>
           </div>
@@ -187,10 +192,6 @@ export const AdminStudentsPage = () => {
               setIsFormModalOpen(true);
             }}
             onToggleStatus={handleToggleStatus}
-            onTransfer={(std) => {
-              setTransferTargetStudent(std);
-              setActionModalMode('transfer');
-            }}
           />
 
           {/* Form Modal */}
@@ -205,12 +206,11 @@ export const AdminStudentsPage = () => {
             />
           )}
 
-          {/* Action Modal (Promote / Transfer) */}
+          {/* Action Modal (Promote) */}
           {actionModalMode && (
             <PromoteTransferModal
               mode={actionModalMode}
               count={selectedIds.length}
-              student={transferTargetStudent}
               onClose={() => setActionModalMode(null)}
               onConfirm={handleConfirmAction}
             />

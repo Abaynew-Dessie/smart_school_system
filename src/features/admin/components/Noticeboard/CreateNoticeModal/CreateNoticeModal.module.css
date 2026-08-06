@@ -71,6 +71,14 @@
   outline: none;
 }
 
+.visibilityHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #64748b;
+}
+
 .checkboxField {
   display: flex;
   align-items: center;

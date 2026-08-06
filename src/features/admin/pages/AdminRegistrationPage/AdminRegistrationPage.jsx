@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 
 // Data
-import { initialRegistrationData } from '../../data/adminRegistrationData';
 import { adminDashboardData } from '../../data/adminDashboardData';
+import { useRegistrations, registrationsStore } from '../../data/registrationsStore';
 
 // Shared Layout
 import { AdminSidebar } from '../../components/AdminSidebar/AdminSidebar';
@@ -16,10 +16,10 @@ import { Search, CheckCircle2, XCircle } from 'lucide-react';
 import styles from './AdminRegistrationPage.module.css';
 
 export const AdminRegistrationPage = () => {
-  const [applications, setApplications] = useState(initialRegistrationData);
+  const applications = useRegistrations();
+  const setApplications = registrationsStore.setApplications;
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
-  const [paymentFilter, setPaymentFilter] = useState('All');
   const [selectedIds, setSelectedIds] = useState([]);
   const [viewingApp, setViewingApp] = useState(null);
 
@@ -31,9 +31,8 @@ export const AdminRegistrationPage = () => {
       app.email.toLowerCase().includes(searchQuery.toLowerCase());
 
     const matchesStatus = statusFilter === 'All' || app.status === statusFilter;
-    const matchesPayment = paymentFilter === 'All' || app.paymentStatus === paymentFilter;
 
-    return matchesSearch && matchesStatus && matchesPayment;
+    return matchesSearch && matchesStatus;
   });
 
   // Table Selection Handlers
@@ -82,16 +81,6 @@ export const AdminRegistrationPage = () => {
       prev.map((a) => (selectedIds.includes(a.id) ? { ...a, status: 'Rejected' } : a))
     );
     setSelectedIds([]);
-  };
-
-  const handleTogglePayment = (id) => {
-    setApplications((prev) =>
-      prev.map((a) =>
-        a.id === id
-          ? { ...a, paymentStatus: a.paymentStatus === 'Paid' ? 'Unpaid' : 'Paid' }
-          : a
-      )
-    );
   };
 
   return (
@@ -143,12 +132,6 @@ export const AdminRegistrationPage = () => {
                 <option value="Approved">Approved</option>
                 <option value="Rejected">Rejected</option>
               </select>
-
-              <select value={paymentFilter} onChange={(e) => setPaymentFilter(e.target.value)}>
-                <option value="All">All Payment Statuses</option>
-                <option value="Paid">Paid</option>
-                <option value="Unpaid">Unpaid</option>
-              </select>
             </div>
           </div>
 
@@ -161,7 +144,6 @@ export const AdminRegistrationPage = () => {
             onView={(app) => setViewingApp(app)}
             onApproveSingle={handleApproveSingle}
             onRejectSingle={handleRejectSingle}
-            onTogglePayment={handleTogglePayment}
           />
 
           {/* Detail Drawer */}
@@ -170,7 +152,6 @@ export const AdminRegistrationPage = () => {
             onClose={() => setViewingApp(null)}
             onApprove={handleApproveSingle}
             onReject={handleRejectSingle}
-            onTogglePayment={handleTogglePayment}
           />
         </main>
       </div>
