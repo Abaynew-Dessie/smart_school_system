@@ -1,5 +1,6 @@
 import React from 'react';
 import { UserCheck, Users, Award, Target } from 'lucide-react';
+import { AnimatedCounter } from '../../AnimatedCounter/AnimatedCounter';
 import styles from './WhoWeAre.module.css';
 
 export const WhoWeAre = ({ data, stats }) => {
@@ -28,7 +29,7 @@ export const WhoWeAre = ({ data, stats }) => {
             <div className={styles.iconBox}>
               {renderIcon(stat.iconName)}
             </div>
-            <h3>{stat.value}</h3>
+            <h3><AnimatedCounter value={stat.value} /></h3>
             <p>{stat.label}</p>
           </div>
         ))}

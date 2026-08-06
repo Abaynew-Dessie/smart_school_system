@@ -76,6 +76,22 @@ export const landingData = {
       time: '10:00 AM - 1:00 PM',
       location: 'Main Campus',
     },
+    {
+      id: 3,
+      month: 'JUN',
+      day: '05',
+      title: 'Inter-School Sports Day',
+      time: '8:00 AM - 4:00 PM',
+      location: 'Sports Ground',
+    },
+    {
+      id: 4,
+      month: 'JUN',
+      day: '12',
+      title: 'Annual Arts & Culture Fest',
+      time: '11:00 AM - 5:00 PM',
+      location: 'School Auditorium',
+    },
   ],
 
   latestNews: [
@@ -93,12 +109,26 @@ export const landingData = {
       title: 'New Computer Lab Inaugurated',
       date: 'May 15, 2024',
     },
+    {
+      id: 3,
+      image:
+        'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=120',
+      title: 'National Merit Scholarship Winners',
+      date: 'May 10, 2024',
+    },
+    {
+      id: 4,
+      image:
+        'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=120',
+      title: 'Robotics Team Reaches Finals',
+      date: 'May 08, 2024',
+    },
   ],
 
   principal: {
     badge: 'About Our School',
     title: 'A Community of Learners and Leaders',
-    text: 'At Smart High School, we believe every student has the potential to achieve greatness through quality education and strong values.',
+    text: 'At Smart High School, we believe every student has the potential to achieve greatness through quality education and strong values. Our dedicated faculty, modern facilities, and supportive community work together to nurture curiosity, character, and confidence in every learner.',
     name: 'Dr. Michael Anderson',
     role: 'Principal',
     moreBtnText: 'More About Us',

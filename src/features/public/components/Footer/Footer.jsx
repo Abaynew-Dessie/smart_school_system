@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { GraduationCap, Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { SocialIcons } from '../SocialIcons/SocialIcons';
 import styles from './Footer.module.css';
 
 export const Footer = () => {
@@ -33,10 +34,12 @@ export const Footer = () => {
         <div>
           <h5 className={styles.colTitle}>Academics</h5>
           <ul className={styles.linkList}>
-            <li><a href="#curriculum">Curriculum</a></li>
-            <li><a href="#departments">Departments</a></li>
-            <li><a href="#library">Library</a></li>
-            <li><a href="#calendar">Academic Calendar</a></li>
+            <li><Link to="/academics">Curriculum</Link></li>
+            <li><Link to="/academics/facilities/smart-classrooms">Smart Classrooms</Link></li>
+            <li><Link to="/academics/facilities/science-labs">Science Labs</Link></li>
+            <li><Link to="/academics/facilities/library">Library</Link></li>
+            <li><Link to="/academics/facilities/computer-labs">Computer Labs</Link></li>
+            <li><Link to="/academics/facilities/sports-arts">Sports & Arts</Link></li>
           </ul>
         </div>
 
@@ -48,6 +51,8 @@ export const Footer = () => {
             <li><Mail size={14} /> info@smarthigh.edu</li>
             <li><Clock size={14} /> Mon - Fri: 7:30 AM - 4:00 PM</li>
           </ul>
+          <h6 className={styles.socialTitle}>Follow Us</h6>
+          <SocialIcons variant="onDark" />
         </div>
 
         <div>

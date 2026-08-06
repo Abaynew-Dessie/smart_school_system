@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, MapPin } from 'lucide-react';
-import { landingData } from '../../data/landingData';
+import { newsData } from '../../data/newsData';
 import styles from './EventsAndNews.module.css';
 
 export const EventsAndNews = () => {
@@ -13,7 +13,7 @@ export const EventsAndNews = () => {
           <Link to="/news" className={styles.viewAll}>View All Events →</Link>
         </div>
         <div className={styles.list}>
-          {landingData.events.map((event) => (
+          {newsData.upcomingEvents.map((event) => (
             <div key={event.id} className={styles.eventItem}>
               <div className={styles.dateBox}>
                 <div className={styles.month}>{event.month}</div>
@@ -37,7 +37,7 @@ export const EventsAndNews = () => {
           <Link to="/news" className={styles.viewAll}>View All News →</Link>
         </div>
         <div className={styles.list}>
-          {landingData.latestNews.map((news) => (
+          {newsData.latestNews.map((news) => (
             <div key={news.id} className={styles.newsItem}>
               <img
                 src={news.image}

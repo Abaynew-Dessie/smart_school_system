@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, RotateCcw, ChevronRight, Bell } from 'lucide-react';
+import { Search, RotateCcw, ArrowLeft, Bell } from 'lucide-react';
 
 // Central Mock Data
 import { newsData } from '../../data/newsData';
@@ -10,7 +10,7 @@ import { FeaturedArticle } from '../../components/news/FeaturedArticle/FeaturedA
 import { NewsGrid } from '../../components/news/NewsGrid/NewsGrid';
 import { ImportantAnnouncements } from '../../components/news/ImportantAnnouncements/ImportantAnnouncements';
 import { UpcomingEventsGrid } from '../../components/news/UpcomingEventsGrid/UpcomingEventsGrid';
-import { NewsSidebar } from '../../components/news/NewsSidebar/NewsSidebar';
+import { AnimatedCounter } from '../../components/AnimatedCounter/AnimatedCounter';
 
 import styles from './NewsPage.module.css';
 
@@ -87,7 +87,9 @@ export const NewsPage = () => {
       <section className={styles.heroBanner}>
         <div className={styles.bannerContainer}>
           <nav className={styles.breadcrumb}>
-            <Link to="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link> <ChevronRight size={14} /> <span>News & Announcements</span>
+            <Link to="/landing" className={styles.backLink}>
+              <ArrowLeft size={14} /> Back to Home
+            </Link>
           </nav>
           <h1 className={styles.pageTitle}>News & Announcements</h1>
           <p className={styles.pageSubtitle}>
@@ -166,72 +168,66 @@ export const NewsPage = () => {
           </div>
         </div>
 
-        {/* Two-Column Layout */}
+        {/* Main Content */}
         <div className={styles.pageGrid}>
-          {/* Main Left Area */}
-          <div className={styles.leftColumn}>
-            {/* Featured Article */}
-            <FeaturedArticle article={newsData.featured} />
+          {/* Featured Article */}
+          <FeaturedArticle article={newsData.featured} />
 
-            {/* Latest News */}
-            <section className={styles.section}>
-              <h3 className={styles.sectionTitle}>Latest News</h3>
-              <NewsGrid newsList={filteredNews} />
-              {filteredNews.length === 0 && (
-                <div className={styles.emptyState}>No news match your current filters.</div>
-              )}
-            </section>
+          {/* Latest News */}
+          <section className={styles.section}>
+            <h3 className={styles.sectionTitle}>Latest News</h3>
+            <NewsGrid newsList={filteredNews} />
+            {filteredNews.length === 0 && (
+              <div className={styles.emptyState}>No news match your current filters.</div>
+            )}
+          </section>
 
-            {/* Important Announcements */}
-            <section className={styles.section}>
-              <h3 className={styles.sectionTitle}>Important Announcements</h3>
-              <ImportantAnnouncements announcements={filteredAnnouncements} />
-              {filteredAnnouncements.length === 0 && (
-                <div className={styles.emptyState}>No announcements match your search.</div>
-              )}
-            </section>
+          {/* Important Announcements */}
+          <section className={styles.section}>
+            <h3 className={styles.sectionTitle}>Important Announcements</h3>
+            <ImportantAnnouncements announcements={filteredAnnouncements} />
+            {filteredAnnouncements.length === 0 && (
+              <div className={styles.emptyState}>No announcements match your search.</div>
+            )}
+          </section>
 
-            {/* Upcoming Events */}
-            <section className={styles.section}>
-              <h3 className={styles.sectionTitle}>Upcoming Events</h3>
-              <UpcomingEventsGrid events={filteredEvents} />
-              {filteredEvents.length === 0 && (
-                <div className={styles.emptyState}>No events match your search.</div>
-              )}
-            </section>
+          {/* Upcoming Events */}
+          <section className={styles.section}>
+            <h3 className={styles.sectionTitle}>Upcoming Events</h3>
+            <UpcomingEventsGrid events={filteredEvents} />
+            {filteredEvents.length === 0 && (
+              <div className={styles.emptyState}>No events match your search.</div>
+            )}
+          </section>
 
-            {/* At a Glance Metrics */}
-            <section className={styles.section}>
-              <h3 className={styles.sectionTitle}>At a Glance</h3>
-              <div className={styles.statsBar}>
-                {newsData.stats.map((st, idx) => (
-                  <div key={idx} className={styles.statBox}>
-                    <span className={styles.statValue}>{st.value}</span>
-                    <span className={styles.statLabel}>{st.label}</span>
-                    <span className={styles.statSub}>{st.subtitle}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Newsletter Subscription Banner */}
-            <div className={styles.newsletterBanner}>
-              <div className={styles.nlContent}>
-                <Bell size={28} className={styles.nlIcon} />
-                <div>
-                  <h3>Never Miss an Important School Update</h3>
-                  <p>Subscribe to our newsletter and stay informed about all important news and events.</p>
+          {/* At a Glance Metrics */}
+          <section className={styles.section}>
+            <h3 className={styles.sectionTitle}>At a Glance</h3>
+            <div className={styles.statsBar}>
+              {newsData.stats.map((st, idx) => (
+                <div key={idx} className={styles.statBox}>
+                  <span className={styles.statValue}><AnimatedCounter value={st.value} /></span>
+                  <span className={styles.statLabel}>{st.label}</span>
+                  <span className={styles.statSub}>{st.subtitle}</span>
                 </div>
-              </div>
-              <form className={styles.nlForm} onSubmit={(e) => e.preventDefault()}>
-                <input type="email" placeholder="Enter your email address" required />
-                <button type="submit">Subscribe</button>
-              </form>
+              ))}
             </div>
-          </div>
+          </section>
 
-          {/* Right Sidebar */}
-          <NewsSidebar sidebarData={newsData.sidebar} />
+          {/* Newsletter Subscription Banner */}
+          <div className={styles.newsletterBanner}>
+            <div className={styles.nlContent}>
+              <Bell size={28} className={styles.nlIcon} />
+              <div>
+                <h3>Never Miss an Important School Update</h3>
+                <p>Subscribe to our newsletter and stay informed about all important news and events.</p>
+              </div>
+            </div>
+            <form className={styles.nlForm} onSubmit={(e) => e.preventDefault()}>
+              <input type="email" placeholder="Enter your email address" required />
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
         </div>
       </div>
     </div>

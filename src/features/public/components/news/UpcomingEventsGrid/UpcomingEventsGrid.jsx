@@ -28,11 +28,6 @@ export const UpcomingEventsGrid = ({ events = [] }) => {
             <div className={styles.eventInfoLine}>
               <Users size={14} /> <span>{event.participants} Participants</span>
             </div>
-
-            <div className={styles.eventButtons}>
-              <button className={styles.registerBtn}>Register</button>
-              <button className={styles.calendarBtn}>Add to Calendar</button>
-            </div>
           </div>
         </div>
       ))}

@@ -83,6 +83,13 @@
   color: #ffffff;
 }
 
+.socialTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 20px 0 12px 0;
+}
+
 .newsletterText {
   font-size: 12px;
   color: #94a3b8;
