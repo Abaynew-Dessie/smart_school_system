@@ -3,8 +3,10 @@ import { Search, X, Bell, Calendar, CheckCheck, ChevronDown, User, Settings, Log
 import { useNavigate, useLocation } from 'react-router-dom';
 import styles from './AdminHeader.module.css';
 import { ProfileModal } from '../ProfileModal/ProfileModal';
-import { initialAdminNotifications, adminNotifIcon } from './AdminNotificationsData';
+import { adminNotifIcon } from './AdminNotificationsData';
 import { adminSearchIndex, adminCategoryIcon } from './AdminSearchData';
+import { useRegistrations } from '../../data/registrationsStore';
+import { notificationsStore, useAdminNotifications } from '../../data/adminNotificationsStore';
 
 export const AdminHeader = ({ adminInfo }) => {
   const navigate = useNavigate();
@@ -13,8 +15,14 @@ export const AdminHeader = ({ adminInfo }) => {
   const containerRef = useRef(null);
   const [isNotifOpen, setIsNotifOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
-  const [notifications, setNotifications] = useState(initialAdminNotifications);
+  const registrations = useRegistrations();
+  const pendingCount = registrations.filter((app) => app.status === 'Pending').length;
+  const notifications = useAdminNotifications();
   const unreadCount = notifications.filter((n) => n.unread).length;
+
+  useEffect(() => {
+    notificationsStore.upsertPending(pendingCount);
+  }, [pendingCount]);
 
   // Profile modal state
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
@@ -82,15 +90,13 @@ export const AdminHeader = ({ adminInfo }) => {
 
   const handleNotificationClick = (id) => {
     const target = notifications.find((n) => n.id === id);
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, unread: false } : n))
-    );
+    notificationsStore.markRead(id);
     setIsNotifOpen(false);
     if (target) navigate(target.route);
   };
 
   const markAllRead = () => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
+    notificationsStore.markAllRead();
   };
 
   return (

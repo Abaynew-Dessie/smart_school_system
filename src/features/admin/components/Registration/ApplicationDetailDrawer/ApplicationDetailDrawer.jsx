@@ -2,7 +2,7 @@ import React from 'react';
 import { X, FileCheck, Check } from 'lucide-react';
 import styles from './ApplicationDetailDrawer.module.css';
 
-export const ApplicationDetailDrawer = ({ application, onClose, onApprove, onReject, onTogglePayment }) => {
+export const ApplicationDetailDrawer = ({ application, onClose, onApprove, onReject }) => {
   if (!application) return null;
 
   return (
@@ -21,12 +21,6 @@ export const ApplicationDetailDrawer = ({ application, onClose, onApprove, onRej
             <span className={`${styles.statusBadge} ${styles[application.status]}`}>
               Status: {application.status}
             </span>
-            <button
-              className={`${styles.paymentBadge} ${application.paymentStatus === 'Paid' ? styles.paid : styles.unpaid}`}
-              onClick={() => onTogglePayment(application.id)}
-            >
-              Fee: {application.paymentStatus} ({application.feeAmount})
-            </button>
           </div>
 
           <div className={styles.section}>
@@ -63,16 +57,20 @@ export const ApplicationDetailDrawer = ({ application, onClose, onApprove, onRej
           )}
         </div>
 
-        {application.status === 'Pending' && (
-          <div className={styles.drawerFooter}>
-            <button className={styles.rejectBtn} onClick={() => onReject(application.id)}>
-              Reject Application
-            </button>
-            <button className={styles.approveBtn} onClick={() => onApprove(application.id)}>
-              Approve Application
-            </button>
-          </div>
-        )}
+        <div className={styles.drawerFooter}>
+          <button
+            className={application.status === 'Rejected' ? styles.activeReject : styles.rejectBtn}
+            onClick={() => onReject(application.id)}
+          >
+            Reject Application
+          </button>
+          <button
+            className={application.status === 'Approved' ? styles.activeApprove : styles.approveBtn}
+            onClick={() => onApprove(application.id)}
+          >
+            Approve Application
+          </button>
+        </div>
       </div>
     </div>
   );

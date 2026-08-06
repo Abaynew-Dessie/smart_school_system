@@ -1,8 +1,8 @@
 import React from 'react';
-import { Download, CheckCircle2 } from 'lucide-react';
+import { Download, Trash2, CheckCircle2 } from 'lucide-react';
 import styles from './ExportHistoryTable.module.css';
 
-export const ExportHistoryTable = ({ history }) => {
+export const ExportHistoryTable = ({ history, onDownload, onRemove }) => {
   return (
     <div className={styles.historySection}>
       <h3>Recently Generated Reports</h3>
@@ -32,9 +32,21 @@ export const ExportHistoryTable = ({ history }) => {
                     </span>
                   </td>
                   <td className={styles.actionHeader}>
-                    <button className={styles.downloadBtn}>
-                      <Download size={13} /> Download
-                    </button>
+                    <span className={styles.rowActions}>
+                      <button
+                        className={styles.downloadBtn}
+                        onClick={() => onDownload(item)}
+                      >
+                        <Download size={13} /> Download
+                      </button>
+                      <button
+                        className={styles.removeBtn}
+                        title="Remove Report"
+                        onClick={() => onRemove(item.id)}
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </span>
                   </td>
                 </tr>
               ))

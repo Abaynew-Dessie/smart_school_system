@@ -24,9 +24,9 @@ export const reportCategories = [
   {
     id: "grade-reports",
     title: "Grade & Academic Reports",
-    description: "Export term GPA distributions, subject performance metrics, and report cards.",
+    description: "Export grade and section results, subject performance metrics, and report cards.",
     options: [
-      "Class GPA Ranking",
+      "Grade and Section Results Report",
       "Subject Failure Analysis",
       "Report Card Digest",
       "Term Assessment Summary"

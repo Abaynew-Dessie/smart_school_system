@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 
+// Hooks
+import { usePersistentState } from '../../../../hooks/usePersistentState';
+
 // Data
 import { initialAdminTeachersData, departmentOptions } from '../../data/adminTeachersData';
 import { adminDashboardData } from '../../data/adminDashboardData';
@@ -17,7 +20,7 @@ import { Search, UserPlus } from 'lucide-react';
 import styles from './AdminTeachersPage.module.css';
 
 export const AdminTeachersPage = () => {
-  const [teachers, setTeachers] = useState(initialAdminTeachersData);
+  const [teachers, setTeachers] = usePersistentState('admin-teachers', initialAdminTeachersData);
   const [searchQuery, setSearchQuery] = useState('');
   const [departmentFilter, setDepartmentFilter] = useState('All');
 

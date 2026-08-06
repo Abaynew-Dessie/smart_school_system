@@ -10,6 +10,7 @@ export const initialAdminStudentsData = [
     guardianName: "Robert Vance",
     guardianPhone: "+1 (555) 234-5678",
     status: "Active", // Active, Disabled, Transferred
+    monthlyFeeStatus: "Paid", // Paid, Pending, Overdue
     enrollmentDate: "2024-01-15"
   },
   {
@@ -23,6 +24,7 @@ export const initialAdminStudentsData = [
     guardianName: "David Chen",
     guardianPhone: "+1 (555) 876-5432",
     status: "Active",
+    monthlyFeeStatus: "Pending",
     enrollmentDate: "2024-01-18"
   },
   {
@@ -36,6 +38,7 @@ export const initialAdminStudentsData = [
     guardianName: "Sarah Johnson",
     guardianPhone: "+1 (555) 345-6789",
     status: "Disabled",
+    monthlyFeeStatus: "Overdue",
     enrollmentDate: "2023-09-01"
   },
   {
@@ -49,6 +52,7 @@ export const initialAdminStudentsData = [
     guardianName: "Michael Davis",
     guardianPhone: "+1 (555) 987-6543",
     status: "Transferred",
+    monthlyFeeStatus: "Paid",
     enrollmentDate: "2022-09-01"
   }
 ];

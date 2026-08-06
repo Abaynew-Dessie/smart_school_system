@@ -1,15 +1,25 @@
 import React, { useState } from 'react';
-import { X, Send } from 'lucide-react';
-import { audienceOptions } from '../../../data/adminNoticeboardData';
+import { X, Send, Globe, Lock } from 'lucide-react';
+import { visibilityOptions, targetAudienceOptions } from '../../../data/adminNoticeboardData';
 import styles from './CreateNoticeModal.module.css';
 
-export const CreateNoticeModal = ({ onClose, onPublish }) => {
+export const CreateNoticeModal = ({ onClose, onPublish, defaultPublisher = '' }) => {
   const [formData, setFormData] = useState({
     title: '',
     content: '',
-    targetAudience: audienceOptions[0],
+    visibility: 'Public',
+    targetAudience: 'Everyone',
+    publishedBy: defaultPublisher,
     isPinned: false
   });
+
+  const handleVisibilityChange = (visibility) => {
+    setFormData((prev) => ({
+      ...prev,
+      visibility,
+      targetAudience: visibility === 'Private' ? 'Students' : 'Everyone'
+    }));
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -18,11 +28,13 @@ export const CreateNoticeModal = ({ onClose, onPublish }) => {
     onPublish({
       ...formData,
       id: `not-${Date.now()}`,
-      author: 'Administrator',
+      publishedBy: formData.publishedBy.trim() || 'Administrator',
       date: new Date().toISOString().split('T')[0],
       status: 'Published'
     });
   };
+
+  const isPrivate = formData.visibility === 'Private';
 
   return (
     <div className={styles.backdrop} onClick={onClose}>
@@ -45,16 +57,46 @@ export const CreateNoticeModal = ({ onClose, onPublish }) => {
           </div>
 
           <div className={styles.field}>
-            <label>Target Audience *</label>
+            <label>Published By *</label>
+            <input
+              type="text"
+              required
+              placeholder="e.g. Dr. Robert Vance"
+              value={formData.publishedBy}
+              onChange={(e) => setFormData({ ...formData, publishedBy: e.target.value })}
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label>Visibility *</label>
             <select
-              value={formData.targetAudience}
-              onChange={(e) => setFormData({ ...formData, targetAudience: e.target.value })}
+              value={formData.visibility}
+              onChange={(e) => handleVisibilityChange(e.target.value)}
             >
-              {audienceOptions.map((opt) => (
+              {visibilityOptions.map((opt) => (
                 <option key={opt} value={opt}>{opt}</option>
               ))}
             </select>
+            {isPrivate ? (
+              <span className={styles.visibilityHint}><Lock size={12} /> Visible only to the selected audience.</span>
+            ) : (
+              <span className={styles.visibilityHint}><Globe size={12} /> Visible to everyone on the public landing page.</span>
+            )}
           </div>
+
+          {isPrivate && (
+            <div className={styles.field}>
+              <label>Target Audience *</label>
+              <select
+                value={formData.targetAudience}
+                onChange={(e) => setFormData({ ...formData, targetAudience: e.target.value })}
+              >
+                {targetAudienceOptions.map((opt) => (
+                  <option key={opt} value={opt}>{opt}</option>
+                ))}
+              </select>
+            </div>
+          )}
 
           <div className={styles.field}>
             <label>Notice Content *</label>
