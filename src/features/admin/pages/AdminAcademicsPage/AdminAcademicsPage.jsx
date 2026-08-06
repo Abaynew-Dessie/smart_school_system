@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 
+// Hooks
+import { usePersistentState } from '../../../../hooks/usePersistentState';
+
 // Data
 import {
   initialClassesData,
@@ -22,13 +25,92 @@ import styles from './AdminAcademicsPage.module.css';
 
 export const AdminAcademicsPage = () => {
   const [activeTab, setActiveTab] = useState('classes'); // 'classes' | 'subjects' | 'terms'
-  const [classes, setClasses] = useState(initialClassesData);
-  const [subjects, setSubjects] = useState(initialSubjectsData);
-  const [terms, setTerms] = useState(initialAcademicTerms);
+  const [classes, setClasses] = usePersistentState('admin-classes', initialClassesData);
+  const [subjects, setSubjects] = usePersistentState('admin-subjects', initialSubjectsData);
+  const [terms, setTerms] = usePersistentState('admin-academic-terms', initialAcademicTerms);
 
   // Class Actions
-  const handleAddClass = (newCls) => setClasses((prev) => [...prev, newCls]);
-  const handleDeleteClass = (id) => setClasses((prev) => prev.filter((c) => c.id !== id));
+  const handleAddClass = (newCls) => {
+    setClasses((prev) => {
+      const gradeName = newCls.gradeName.trim();
+      const existing = prev.find(
+        (c) => c.gradeName.toLowerCase() === gradeName.toLowerCase()
+      );
+
+      if (!existing) return [...prev, newCls];
+
+      let sections = (existing.sections || []).map((s) =>
+        typeof s === 'string'
+          ? { name: s, headTeacher: '', totalStudents: 0 }
+          : { ...s }
+      );
+
+      (newCls.sections || []).forEach((sec) => {
+        const idx = sections.findIndex(
+          (s) => (s.name || '').toLowerCase() === sec.name.toLowerCase()
+        );
+
+        if (idx !== -1) {
+          const replace = window.confirm(
+            `${sec.name} already exists in ${existing.gradeName}. Do you want to replace it with the new section?`
+          );
+          if (replace) {
+            const old = sections[idx] || {};
+            sections = sections.map((s, i) =>
+              i === idx
+                ? { ...old, ...sec, totalStudents: old.totalStudents ?? sec.totalStudents }
+                : s
+            );
+          }
+        } else {
+          sections = [...sections, sec];
+        }
+      });
+
+      const totalStudents = sections.reduce(
+        (sum, s) => sum + (Number(s.totalStudents) || 0),
+        0
+      );
+
+      return prev.map((c) =>
+        c.id === existing.id
+          ? { ...c, sections, totalStudents }
+          : c
+      );
+    });
+  };
+
+  const handleUpdateSection = (clsId, sectionIndex, updates) => {
+    setClasses((prev) =>
+      prev.map((c) =>
+        c.id === clsId
+          ? {
+              ...c,
+              sections: (c.sections || []).map((s, i) =>
+                i === sectionIndex
+                  ? typeof s === 'string'
+                    ? { name: s, ...updates }
+                    : { ...s, ...updates }
+                  : s
+              )
+            }
+          : c
+      )
+    );
+  };
+
+  const handleDeleteSection = (clsId, sectionIndex) => {
+    setClasses((prev) =>
+      prev.map((c) =>
+        c.id === clsId
+          ? {
+              ...c,
+              sections: (c.sections || []).filter((_, i) => i !== sectionIndex)
+            }
+          : c
+      )
+    );
+  };
 
   // Subject Actions
   const handleAddSubject = (newSub) => setSubjects((prev) => [...prev, newSub]);
@@ -38,6 +120,28 @@ export const AdminAcademicsPage = () => {
   const handleSetCurrentTerm = (id) => {
     setTerms((prev) =>
       prev.map((t) => ({ ...t, isCurrent: t.id === id }))
+    );
+  };
+
+  const handleAddTerm = (newTerm) => setTerms((prev) => [...prev, newTerm]);
+
+  const handleDeleteTerm = (id) => setTerms((prev) => prev.filter((t) => t.id !== id));
+
+  const handleScheduleExam = (termId, exam) => {
+    setTerms((prev) =>
+      prev.map((t) =>
+        t.id === termId ? { ...t, exams: [...(t.exams || []), exam] } : t
+      )
+    );
+  };
+
+  const handleDeleteExam = (termId, examId) => {
+    setTerms((prev) =>
+      prev.map((t) =>
+        t.id === termId
+          ? { ...t, exams: (t.exams || []).filter((ex) => ex.id !== examId) }
+          : t
+      )
     );
   };
 
@@ -85,13 +189,15 @@ export const AdminAcademicsPage = () => {
             <ClassesTab
               classes={classes}
               onAddClass={handleAddClass}
-              onDeleteClass={handleDeleteClass}
+              onUpdateSection={handleUpdateSection}
+              onDeleteSection={handleDeleteSection}
             />
           )}
 
           {activeTab === 'subjects' && (
             <SubjectsTab
               subjects={subjects}
+              classes={classes}
               onAddSubject={handleAddSubject}
               onDeleteSubject={handleDeleteSubject}
             />
@@ -101,6 +207,10 @@ export const AdminAcademicsPage = () => {
             <AcademicTermsTab
               terms={terms}
               onSetCurrentTerm={handleSetCurrentTerm}
+              onAddTerm={handleAddTerm}
+              onDeleteTerm={handleDeleteTerm}
+              onScheduleExam={handleScheduleExam}
+              onDeleteExam={handleDeleteExam}
             />
           )}
         </main>

@@ -3,6 +3,7 @@ import { TopBar } from '../../features/public/components/TopBar/TopBar';
 import { Navbar } from '../../features/public/components/NavBar/NavBar';
 import { HeroSection } from '../../features/public/components/HeroSection/HeroSection';
 import { StatBanner } from '../../features/public/components/StatBanner/StatBanner';
+import { AnnouncementsSection } from '../../features/public/components/AnnouncementsSection/AnnouncementsSection';
 import { FeatureGrid } from '../../features/public/components/FeatureGrid/FeatureGrid';
 import { PrincipalMessage } from '../../features/public/components/PrincipalMessage/PrincipalMessage';
 import { EventsAndNews } from '../../features/public/components/EventsAndNews/EventsAndNews';
@@ -17,6 +18,7 @@ export const LandingPage = () => {
       <HeroSection />
       <main className={styles.mainContent}>
         <StatBanner />
+        <AnnouncementsSection />
         <FeatureGrid />
         <div className={styles.bottomSectionGrid}>
           <PrincipalMessage />

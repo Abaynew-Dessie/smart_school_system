@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, X, Eye, DollarSign } from 'lucide-react';
+import { Check, X, Eye } from 'lucide-react';
 import styles from './RegistrationTable.module.css';
 
 export const RegistrationTable = ({
@@ -9,8 +9,7 @@ export const RegistrationTable = ({
   onSelectAll,
   onView,
   onApproveSingle,
-  onRejectSingle,
-  onTogglePayment
+  onRejectSingle
 }) => {
   const isAllSelected = applications.length > 0 && selectedIds.length === applications.length;
 
@@ -30,7 +29,6 @@ export const RegistrationTable = ({
             <th>Applicant Name</th>
             <th>Grade Applied</th>
             <th>Parent Contact</th>
-            <th>Fee Status</th>
             <th>App Status</th>
             <th className={styles.actionHeader}>Actions</th>
           </tr>
@@ -39,8 +37,8 @@ export const RegistrationTable = ({
           {applications.length > 0 ? (
             applications.map((app) => {
               const isSelected = selectedIds.includes(app.id);
-              const isPaid = app.paymentStatus === 'Paid';
-              const isPending = app.status === 'Pending';
+              const isApproved = app.status === 'Approved';
+              const isRejected = app.status === 'Rejected';
 
               return (
                 <tr key={app.id} className={isSelected ? styles.selectedRow : ''}>
@@ -66,15 +64,6 @@ export const RegistrationTable = ({
                     </div>
                   </td>
                   <td>
-                    <button
-                      className={`${styles.paymentBtn} ${isPaid ? styles.paid : styles.unpaid}`}
-                      title="Click to toggle payment status"
-                      onClick={() => onTogglePayment(app.id)}
-                    >
-                      <DollarSign size={12} /> {app.paymentStatus} ({app.feeAmount})
-                    </button>
-                  </td>
-                  <td>
                     <span className={`${styles.statusBadge} ${styles[app.status]}`}>
                       {app.status}
                     </span>
@@ -89,25 +78,21 @@ export const RegistrationTable = ({
                         <Eye size={14} />
                       </button>
 
-                      {isPending && (
-                        <>
-                          <button
-                            className={`${styles.iconBtn} ${styles.approveBtn}`}
-                            title="Approve Application"
-                            onClick={() => onApproveSingle(app.id)}
-                          >
-                            <Check size={14} />
-                          </button>
+                      <button
+                        className={`${styles.iconBtn} ${styles.approveBtn} ${isApproved ? styles.activeApprove : ''}`}
+                        title={isApproved ? "Approved (click to re-evaluate)" : "Approve Application"}
+                        onClick={() => onApproveSingle(app.id)}
+                      >
+                        <Check size={14} />
+                      </button>
 
-                          <button
-                            className={`${styles.iconBtn} ${styles.rejectBtn}`}
-                            title="Reject Application"
-                            onClick={() => onRejectSingle(app.id)}
-                          >
-                            <X size={14} />
-                          </button>
-                        </>
-                      )}
+                      <button
+                        className={`${styles.iconBtn} ${styles.rejectBtn} ${isRejected ? styles.activeReject : ''}`}
+                        title={isRejected ? "Rejected (click to re-evaluate)" : "Reject Application"}
+                        onClick={() => onRejectSingle(app.id)}
+                      >
+                        <X size={14} />
+                      </button>
                     </div>
                   </td>
                 </tr>
@@ -115,7 +100,7 @@ export const RegistrationTable = ({
             })
           ) : (
             <tr>
-              <td colSpan="8" className={styles.emptyState}>
+              <td colSpan="7" className={styles.emptyState}>
                 No registration applications found.
               </td>
             </tr>

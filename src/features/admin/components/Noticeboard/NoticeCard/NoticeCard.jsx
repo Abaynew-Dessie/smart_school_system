@@ -1,13 +1,20 @@
 import React from 'react';
-import { Pin, Trash2, Calendar, Users } from 'lucide-react';
+import { Pin, Trash2, Calendar, Users, Globe, Lock } from 'lucide-react';
 import styles from './NoticeCard.module.css';
 
 export const NoticeCard = ({ notice, onTogglePin, onDelete }) => {
+  const isPrivate = notice.visibility === 'Private';
+
   return (
     <div className={`${styles.card} ${notice.isPinned ? styles.pinnedCard : ''}`}>
       <div className={styles.cardHeader}>
         <div className={styles.headerTitleGroup}>
-          <span className={styles.audienceTag}><Users size={12} /> {notice.targetAudience}</span>
+          <div className={styles.tagsRow}>
+            <span className={isPrivate ? styles.privateTag : styles.publicTag}>
+              {isPrivate ? <Lock size={12} /> : <Globe size={12} />} {notice.visibility}
+            </span>
+            <span className={styles.audienceTag}><Users size={12} /> {notice.targetAudience}</span>
+          </div>
           <h3 className={styles.title}>{notice.title}</h3>
         </div>
 
@@ -32,7 +39,7 @@ export const NoticeCard = ({ notice, onTogglePin, onDelete }) => {
       <p className={styles.content}>{notice.content}</p>
 
       <div className={styles.cardFooter}>
-        <span className={styles.author}>Posted by: <strong>{notice.author}</strong></span>
+        <span className={styles.author}>Published by: <strong>{notice.publishedBy || notice.author}</strong></span>
         <span className={styles.date}><Calendar size={12} /> {notice.date}</span>
       </div>
     </div>

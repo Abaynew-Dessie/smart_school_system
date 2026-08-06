@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import styles from "./AttendanceTracker.module.css";
 import { classRosters, originalRosters } from "./AttendanceData";
+import { saveAttendance } from "../../../../services/attendanceService";
 import { AttendanceHeader } from "./AttendanceHeader";
 import { AttendanceSummary } from "./AttendanceSummary";
 import { AttendanceTable } from "./AttendanceTable";
@@ -39,7 +40,7 @@ export const AttendanceTracker = ({ students: initialStudents }) => {
     setSavedInfo(null);
     setError("");
   };
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!selectedDate) {
       setError("Please select a date before saving attendance.");
       return;
@@ -53,7 +54,7 @@ export const AttendanceTracker = ({ students: initialStudents }) => {
       records: students,
       summary: { presentCount, lateCount, absentCount },
     };
-    localStorage.setItem("attendance_records", JSON.stringify(payload));
+    await saveAttendance(payload);
 
     setError("");
     setSavedInfo({

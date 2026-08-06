@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Users, UserCheck, ClipboardList,
   BookOpen, Megaphone, BarChart3, Settings, ShieldCheck, LogOut
 } from 'lucide-react';
 import { ProfileModal } from '../ProfileModal/ProfileModal';
+import { useRegistrations } from '../../data/registrationsStore';
 import styles from './AdminSidebar.module.css';
 
 const iconMap = {
@@ -15,6 +16,8 @@ const iconMap = {
 export const AdminSidebar = ({ adminInfo, navItems, activePath = "/admin/dashboard" }) => {
   const navigate = useNavigate();
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+  const registrations = useRegistrations();
+  const pendingCount = registrations.filter((app) => app.status === 'Pending').length;
 
   return (
     <aside className={styles.sidebar}>
@@ -32,15 +35,19 @@ export const AdminSidebar = ({ adminInfo, navItems, activePath = "/admin/dashboa
           const isActive = item.path === activePath;
 
           return (
-            <a
+            <Link
               key={item.path}
-              href={item.path}
+              to={item.path}
               className={`${styles.navItem} ${isActive ? styles.activeNav : ''}`}
             >
               <IconComp size={18} />
               <span className={styles.navLabel}>{item.label}</span>
-              {item.badge && <span className={styles.badge}>{item.badge}</span>}
-            </a>
+              {item.badge && (
+                <span className={styles.badge}>
+                  {item.path === '/admin/registration' ? pendingCount : item.badge}
+                </span>
+              )}
+            </Link>
           );
         })}
       </nav>
