@@ -1,0 +1,108 @@
+.pageLayout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.mainWrapper {
+  flex: 1;
+  margin-left: var(--sidebar-width, 250px);
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  padding: 24px;
+  max-width: 1000px;
+}
+
+.titleSection {
+  margin-bottom: 20px;
+}
+
+.titleSection h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+}
+
+.titleSection p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+}
+
+.constructionCard {
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 48px 32px;
+  text-align: center;
+}
+
+.iconBox {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: #fef3c7;
+  color: #d97706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+}
+
+.constructionCard h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 8px 0;
+}
+
+.constructionCard p {
+  font-size: 14px;
+  color: #64748b;
+  max-width: 420px;
+  margin: 0 auto 24px auto;
+  line-height: 1.6;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0284c7;
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.backBtn:hover {
+  background: #0369a1;
+}
+
+@media (max-width: 768px) {
+  .mainWrapper {
+    margin-left: 0;
+  }
+
+  .content,
+  .pageContent {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .constructionCard { padding: 32px 20px; }
+  .iconBox { width: 72px; height: 72px; }
+  .constructionCard h3 { font-size: 18px; }
+}
+
+@media (max-width: 480px) {
+  .titleSection h2 { font-size: 19px; }
+}

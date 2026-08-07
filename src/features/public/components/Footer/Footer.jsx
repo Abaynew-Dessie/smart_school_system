@@ -1,5 +1,8 @@
 import React from 'react';
-import { GraduationCap, Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Phone, Mail, MapPin, Clock, Code2, ArrowRight } from 'lucide-react';
+import { SocialIcons } from '../SocialIcons/SocialIcons';
+import { SchoolLogo } from '../../../../components/common/SchoolLogo/SchoolLogo';
 import styles from './Footer.module.css';
 
 export const Footer = () => {
@@ -9,7 +12,7 @@ export const Footer = () => {
         <div>
           <div className={styles.brand}>
             <div className={styles.logoIcon}>
-              <GraduationCap size={20} />
+              <SchoolLogo size={24} />
             </div>
             <div>
               <h4 className={styles.brandTitle}>Smart High School</h4>
@@ -24,24 +27,33 @@ export const Footer = () => {
         <div>
           <h5 className={styles.colTitle}>Quick Links</h5>
           <ul className={styles.linkList}>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#academics">Academics</a></li>
-            <li><a href="#admissions">Admissions</a></li>
-            <li><a href="#student-life">Student Life</a></li>
+            <li><Link to="/about">About Us</Link></li>
+            <li><Link to="/academics">Academics</Link></li>
+            <li className={styles.devLinkItem}>
+              <Link to="/developers" className={styles.devLink}>
+                <span className={styles.devLinkIcon}>
+                  <Code2 size={15} />
+                </span>
+                Meet the Developers
+                <ArrowRight size={14} className={styles.devLinkArrow} />
+              </Link>
+            </li>
           </ul>
         </div>
 
         <div>
           <h5 className={styles.colTitle}>Academics</h5>
           <ul className={styles.linkList}>
-            <li><a href="#curriculum">Curriculum</a></li>
-            <li><a href="#departments">Departments</a></li>
-            <li><a href="#library">Library</a></li>
-            <li><a href="#calendar">Academic Calendar</a></li>
+            <li><Link to="/academics">Curriculum</Link></li>
+            <li><Link to="/academics/facilities/smart-classrooms">Smart Classrooms</Link></li>
+            <li><Link to="/academics/facilities/science-labs">Science Labs</Link></li>
+            <li><Link to="/academics/facilities/library">Library</Link></li>
+            <li><Link to="/academics/facilities/computer-labs">Computer Labs</Link></li>
+            <li><Link to="/academics/facilities/sports-arts">Sports & Arts</Link></li>
           </ul>
         </div>
 
-        <div>
+        <div id="contact">
           <h5 className={styles.colTitle}>Contact Us</h5>
           <ul className={styles.linkList}>
             <li><MapPin size={14} /> 123 School St, City</li>
@@ -49,6 +61,8 @@ export const Footer = () => {
             <li><Mail size={14} /> info@smarthigh.edu</li>
             <li><Clock size={14} /> Mon - Fri: 7:30 AM - 4:00 PM</li>
           </ul>
+          <h6 className={styles.socialTitle}>Follow Us</h6>
+          <SocialIcons variant="onDark" />
         </div>
 
         <div>

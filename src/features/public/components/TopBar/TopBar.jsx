@@ -20,13 +20,10 @@ export const TopBar = () => {
         </div>
         <div className={styles.portalGroup}>
           <Link to="/login" className={styles.portalLink}>
-            <User size={14} /> Parent Portal
-          </Link>
-          <Link to="/login" className={styles.portalLink}>
             <User size={14} /> Student Portal
           </Link>
           <Link to="/login" className={styles.portalLink}>
-            <LogIn size={14} /> Staff Portal
+            <LogIn size={14} /> Teacher Portal
           </Link>
         </div>
       </div>

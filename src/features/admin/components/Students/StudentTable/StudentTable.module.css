@@ -1,0 +1,134 @@
+.tableWrapper {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.table th {
+  background: #f8fafc;
+  color: #64748b;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.selectedRow {
+  background: #f0f9ff !important;
+}
+
+.checkboxCell {
+  width: 40px;
+  text-align: center;
+}
+
+.rollBadge {
+  font-family: monospace;
+  font-weight: 700;
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #0f172a;
+}
+
+.nameCell, .guardianCell {
+  display: flex;
+  flex-direction: column;
+}
+
+.emailText, .phoneText {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.classBadge {
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.feeBadge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.statusBadge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.Paid { background: #f0fdf4; color: #16a34a; }
+.Pending { background: #fffbeb; color: #d97706; }
+.Overdue { background: #fef2f2; color: #dc2626; }
+
+.Active { background: #f0fdf4; color: #16a34a; }
+.Disabled { background: #fef2f2; color: #dc2626; }
+.Transferred { background: #fffbeb; color: #d97706; }
+
+.actionHeader {
+  text-align: right;
+}
+
+.actionButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.iconBtn {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 6px;
+  border-radius: 6px;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.iconBtn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.iconBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.greenIcon { color: #16a34a; }
+.redIcon { color: #dc2626; }
+
+.emptyState {
+  text-align: center;
+  padding: 40px;
+  color: #94a3b8;
+}
+
+@media (max-width: 768px) {
+  .table {
+    min-width: 640px;
+  }
+}

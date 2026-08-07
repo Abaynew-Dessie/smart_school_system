@@ -1,0 +1,65 @@
+.pageLayout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.mainWrapper {
+  flex: 1;
+  margin-left: var(--sidebar-width, 250px);
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  padding: 24px;
+}
+
+.welcomeBanner {
+  margin-bottom: 20px;
+  padding: 28px 32px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25);
+}
+
+.welcomeBanner h2 {
+  margin: 0 0 6px 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.welcomeBanner p {
+  margin: 0;
+  font-size: 13px;
+  color: #dbeafe;
+}
+
+.bottomSection {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+@media (max-width: 768px) {
+  .mainWrapper {
+    margin-left: 0;
+  }
+
+  .content {
+    padding: 16px;
+  }
+
+  .bottomSection {
+    flex-direction: column;
+  }
+
+  .welcomeBanner {
+    padding: 20px;
+  }
+
+  .welcomeBanner h2 {
+    font-size: 18px;
+  }
+}

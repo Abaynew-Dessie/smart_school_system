@@ -1,0 +1,86 @@
+.container {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.linkBtn {
+  font-size: 12px;
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+}
+
+.infoGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.subject {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 2px 0;
+}
+
+.date {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.scoreGroup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.gradeBadge {
+  font-size: 14px;
+  font-weight: 700;
+  color: #16a34a;
+}
+
+.percentage {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  width: 36px;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .container { padding: 16px; }
+  .row { flex-wrap: wrap; gap: 8px; }
+  .scoreGroup { gap: 10px; }
+}

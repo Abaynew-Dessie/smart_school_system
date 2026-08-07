@@ -1,28 +1,31 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { landingData } from '../../data/landingData';
 import styles from './PrincipalMessage.module.css';
 
 export const PrincipalMessage = () => {
+  const { principal } = landingData;
   return (
     <div className={styles.card}>
       <img
-        src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=300"
+        src={principal.image}
         alt="Principal"
         className={styles.image}
       />
       <div className={styles.content}>
-        <span className={styles.badge}>About Our School</span>
-        <h3 className={styles.title}>A Community of Learners and Leaders</h3>
+        <span className={styles.badge}>{principal.badge}</span>
+        <h3 className={styles.title}>{principal.title}</h3>
         <p className={styles.text}>
-          At Smart High School, we believe every student has the potential to achieve greatness through quality education and strong values.
+          {principal.text}
         </p>
         <div className={styles.footer}>
           <div>
-            <div className={styles.name}>Dr. Michael Anderson</div>
-            <div className={styles.role}>Principal</div>
+            <div className={styles.name}>{principal.name}</div>
+            <div className={styles.role}>{principal.role}</div>
           </div>
-          <button className={styles.moreBtn}>
-            More About Us →
-          </button>
+          <Link to="/about" className={styles.moreBtn}>
+            {principal.moreBtnText} →
+          </Link>
         </div>
       </div>
     </div>

@@ -1,0 +1,171 @@
+.pageWrapper {
+  min-height: 100vh;
+  background-color: #f8fafc;
+  padding: 24px 40px 60px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Top Header Bar */
+.topHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto 28px;
+  padding: 0 8px;
+}
+
+.brandGroup {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.brandLogo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoIcon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.4);
+}
+
+.brandText h1 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.brandText span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #d97706;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.brandDivider {
+  width: 1px;
+  height: 36px;
+  background-color: #e2e8f0;
+}
+
+.brandTitle {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: #2563eb;
+  letter-spacing: 0.08em;
+}
+
+.brandTitle h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.needHelp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2563eb;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.needHelp:hover {
+  background-color: #dbeafe;
+  border-color: #93c5fd;
+}
+
+.helpLink:hover {
+  color: #2563eb;
+}
+
+/* Main Content Container */
+.mainContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.contentArea {
+  flex: 1;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 36px 40px;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+  position: relative;
+}
+
+@media (max-width: 992px) {
+  .pageWrapper {
+    padding: 16px 16px 40px;
+  }
+
+  .topHeader {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brandDivider {
+    display: none;
+  }
+
+  .needHelp {
+    display: none;
+  }
+
+  .mainContainer {
+    flex-direction: column;
+  }
+
+  .contentArea {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pageWrapper {
+    padding: 12px 12px 32px;
+  }
+
+  .brandText h1 {
+    font-size: 15px;
+  }
+
+  .brandTitle h2 {
+    font-size: 15px;
+  }
+
+  .contentArea {
+    padding: 20px 16px;
+  }
+}

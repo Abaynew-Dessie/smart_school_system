@@ -1,0 +1,279 @@
+.dashboardContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.welcomeBanner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #2563eb 0%, #0a192f 100%);
+  color: #ffffff;
+  padding: 28px 32px;
+  border-radius: 16px;
+}
+
+.welcomeBanner::after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.welcomeText {
+  position: relative;
+  z-index: 1;
+}
+
+.welcomeTitle {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.welcomeSub {
+  font-size: 14px;
+  color: #cbd5e1;
+  margin-top: 4px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.statCard {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.statHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.statLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.statIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statValue {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 10px 0 4px 0;
+}
+
+.statChange {
+  font-size: 11px;
+  color: #10b981;
+  font-weight: 500;
+}
+
+.sectionsGrid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 16px;
+}
+
+@media (max-width: 1100px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sectionsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.cardHeader {
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cardHeaderDate {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.cardHeaderTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.headerIcon {
+  color: #2563eb;
+}
+
+.classList, .announcementList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.classRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background-color: #f8fafc;
+  border-radius: 8px;
+}
+
+.classInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.className {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.classRoom {
+  font-size: 11px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.noClasses {
+  font-size: 13px;
+  color: #64748b;
+  text-align: center;
+  padding: 24px 0;
+}
+
+.statusBadge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.statusDone {
+  background-color: #d1fae5;
+  color: #047857;
+}
+
+.statusUpcoming {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+.announcementItem {
+  padding: 10px;
+  border-left: 3px solid #2563eb;
+  background-color: #f8fafc;
+  border-radius: 0 6px 6px 0;
+}
+
+.announcementTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.announcementTag {
+  font-size: 10px;
+  font-weight: 700;
+  color: #2563eb;
+  text-transform: uppercase;
+}
+
+.announcementDate {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.announcementTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* ==========================================================================
+   Responsive (tablet & mobile)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .welcomeBanner {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcomeBanner {
+    padding: 20px;
+  }
+
+  .welcomeTitle {
+    font-size: 20px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcomeBanner {
+    padding: 16px;
+  }
+
+  .classRow {
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

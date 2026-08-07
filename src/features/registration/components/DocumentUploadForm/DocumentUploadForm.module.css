@@ -1,0 +1,272 @@
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.formHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 6px;
+}
+
+.headerIconWrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #f3e8ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.headerIcon {
+  color: #9333ea;
+}
+
+.noticeBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+}
+
+.noticeIcon {
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.noticeText {
+  font-size: 13px;
+  color: #1e40af;
+  margin: 0;
+}
+
+.uploadGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.uploadCard {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: all 0.2s ease;
+}
+
+.cardError {
+  border-color: #fca5a5;
+  background-color: #fef2f2;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.cardTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.cardDesc {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.checkIcon {
+  color: #22c55e;
+}
+
+.dropZone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  background-color: #f8fafc;
+  transition: all 0.15s ease;
+}
+
+.dropZone:hover {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+}
+
+.uploadIcon {
+  color: #64748b;
+}
+
+.dropText {
+  font-size: 13px;
+  color: #475569;
+}
+
+.browseText {
+  color: #2563eb;
+}
+
+.formatText {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.filePreview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: #f1f5f9;
+  border-radius: 8px;
+}
+
+.fileDetails {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fileIcon {
+  color: #2563eb;
+}
+
+.fileMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.fileName {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.fileSize {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.removeBtn {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.removeBtn:hover {
+  background-color: #fee2e2;
+}
+
+.errorText {
+  font-size: 12px;
+  color: #ef4444;
+}
+
+/* Action Buttons */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 8px;
+}
+
+.backBtn {
+  padding: 10px 20px;
+  background-color: transparent;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.backBtn:hover {
+  background-color: #f1f5f9;
+}
+
+.nextBtn {
+  padding: 10px 24px;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.nextBtn:hover {
+  background-color: #1d4ed8;
+}
+
+@media (max-width: 480px) {
+  .formHeader {
+    flex-direction: column;
+  }
+  .title {
+    font-size: 18px;
+  }
+  .uploadCard {
+    padding: 16px;
+  }
+  .actions {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+  .nextBtn,
+  .backBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
