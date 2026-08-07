@@ -105,3 +105,36 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 992px) {
+  .featuredImageWrapper {
+    height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .featuredImageWrapper {
+    height: 180px;
+  }
+  .featuredContent {
+    padding: 20px 16px;
+  }
+  .metaRow {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .featuredContent h2 {
+    font-size: 18px;
+  }
+  .featuredActions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .readMoreBtn {
+    justify-content: center;
+  }
+  .iconButtons {
+    justify-content: flex-end;
+  }
+}

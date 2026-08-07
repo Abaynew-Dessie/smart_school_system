@@ -26,6 +26,29 @@
   gap: 12px;
 }
 
+.controlsBar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.controlGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.controlGroup label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+}
+
 .selectClass {
   padding: 8px 12px;
   border: 1px solid #cbd5e1;
@@ -252,3 +275,74 @@
 .activePresent { background-color: #10b981; color: #ffffff !important; border-color: #10b981; }
 .activeLate { background-color: #f59e0b; color: #ffffff !important; border-color: #f59e0b; }
 .activeAbsent { background-color: #ef4444; color: #ffffff !important; border-color: #ef4444; }
+
+/* ==========================================================================
+   Responsive (tablet & mobile)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .summaryRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .controlsBar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .controlGroup {
+    width: 100%;
+  }
+
+  .controlGroup label {
+    min-width: 84px;
+  }
+
+  .dateInput,
+  .selectClass {
+    flex: 1;
+    width: 100%;
+  }
+
+  .summaryRow {
+    grid-template-columns: 1fr;
+  }
+
+  .quickActions {
+    flex-wrap: wrap;
+  }
+
+  .tableCard {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .table {
+    min-width: 640px;
+  }
+
+  .footerBar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .markAllBtn,
+  .resetBtn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .footerBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .saveBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}

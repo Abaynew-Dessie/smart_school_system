@@ -1,5 +1,5 @@
 .sidebar {
-  width: 250px;
+  width: var(--sidebar-width, 250px);
   height: 100vh;
   background: #091e42;
   color: #ffffff;
@@ -9,6 +9,7 @@
   left: 0;
   top: 0;
   z-index: 100;
+  transition: width 0.2s ease;
 }
 
 .brandHeader {
@@ -19,8 +20,15 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.brandText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
 .logoIcon {
   font-size: 24px;
+  flex-shrink: 0;
 }
 
 .brandTitle {
@@ -28,11 +36,37 @@
   font-weight: 700;
   margin: 0;
   color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .brandSub {
   font-size: 11px;
   color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.collapseBtn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.collapseBtn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
 }
 
 .navMenu {
@@ -55,6 +89,7 @@
   font-size: 13px;
   font-weight: 500;
   transition: all 0.2s;
+  white-space: nowrap;
 }
 
 .navLink:hover {
@@ -68,14 +103,89 @@
   font-weight: 600;
 }
 
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .badge {
   margin-left: auto;
   background: #2563eb;
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 12px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.sidebar.collapsed {
+  width: var(--sidebar-width, 64px);
+}
+
+.sidebar.collapsed .brandHeader {
+  padding: 20px 12px;
+  justify-content: center;
+}
+
+.sidebar.collapsed .brandText,
+.sidebar.collapsed .brandSub,
+.sidebar.collapsed .brandTitle {
+  display: none;
+}
+
+.sidebar.collapsed .logoIcon {
+  display: none;
+}
+
+.sidebar.collapsed .navMenu {
+  padding: 16px 8px;
+}
+
+.sidebar.collapsed .navLink {
+  justify-content: center;
+  padding: 10px;
+}
+
+.sidebar.collapsed .label {
+  display: none;
+}
+
+.sidebar.collapsed .badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  margin-left: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 9px;
+  border-radius: 8px;
+  background: #ef4444;
+}
+
+.sidebar.collapsed .userFooter {
+  justify-content: center;
+  padding: 16px 12px;
+}
+
+.sidebar.collapsed .userInfo,
+.sidebar.collapsed .dropdownIcon {
+  display: none;
 }
 
 .userWrap {
@@ -260,4 +370,68 @@
   color: #92400e;
   display: flex;
   padding: 0;
+}
+
+.mobileCloseBtn {
+  display: none;
+}
+
+.backdrop {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 270px;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: none;
+  }
+
+  .sidebar.mobileOpen {
+    transform: translateX(0);
+    box-shadow: 0 0 40px rgba(2, 6, 23, 0.4);
+  }
+
+  .mobileCloseBtn {
+    display: flex;
+    position: absolute;
+    top: 16px;
+    right: 12px;
+    z-index: 5;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #cbd5e1;
+    cursor: pointer;
+  }
+
+  .mobileCloseBtn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .sidebar .brandHeader {
+    padding-right: 44px;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 99;
+  }
+
+  .backdropVisible {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }

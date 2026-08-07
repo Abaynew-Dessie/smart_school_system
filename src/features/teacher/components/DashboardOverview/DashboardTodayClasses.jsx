@@ -1,5 +1,6 @@
 import { Calendar, Clock, MapPin } from "lucide-react";
 import styles from "./DashboardOverview.module.css";
+import { getUTCMinutes } from "../../../../utils/dateTime";
 
 const getClassStatus = (time) => {
   const end = time.split(" - ")[1];
@@ -7,8 +8,7 @@ const getClassStatus = (time) => {
   let [h, m] = timePart.split(":").map(Number);
   if (period === "PM" && h !== 12) h += 12;
   if (period === "AM" && h === 12) h = 0;
-  const now = new Date();
-  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  const nowMinutes = getUTCMinutes();
   return nowMinutes >= h * 60 + m ? "Completed" : "Upcoming";
 };
 

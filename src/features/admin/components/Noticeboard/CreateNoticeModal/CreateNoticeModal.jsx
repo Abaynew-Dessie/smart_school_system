@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Send, Globe, Lock } from 'lucide-react';
 import { visibilityOptions, targetAudienceOptions } from '../../../data/adminNoticeboardData';
+import { getUTCDateString, formatTimeUTC } from '../../../../../utils/dateTime';
 import styles from './CreateNoticeModal.module.css';
 
 export const CreateNoticeModal = ({ onClose, onPublish, defaultPublisher = '' }) => {
@@ -29,8 +30,10 @@ export const CreateNoticeModal = ({ onClose, onPublish, defaultPublisher = '' })
       ...formData,
       id: `not-${Date.now()}`,
       publishedBy: formData.publishedBy.trim() || 'Administrator',
-      date: new Date().toISOString().split('T')[0],
-      status: 'Published'
+      date: getUTCDateString(),
+      time: formatTimeUTC(),
+      status: 'Pending',
+      readBy: []
     });
   };
 
@@ -40,7 +43,7 @@ export const CreateNoticeModal = ({ onClose, onPublish, defaultPublisher = '' })
     <div className={styles.backdrop} onClick={onClose}>
       <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
         <div className={styles.modalHeader}>
-          <h3><Send size={16} /> Publish Announcement</h3>
+          <h3><Send size={16} /> Create Announcement</h3>
           <button className={styles.closeBtn} onClick={onClose}><X size={18} /></button>
         </div>
 
@@ -119,9 +122,13 @@ export const CreateNoticeModal = ({ onClose, onPublish, defaultPublisher = '' })
             <label htmlFor="pinNotice">Pin this notice to top of board</label>
           </div>
 
+          <div className={styles.approvalHint}>
+            <Lock size={12} /> This announcement will reach students and teachers only after you approve it.
+          </div>
+
           <div className={styles.modalFooter}>
             <button type="button" className={styles.cancelBtn} onClick={onClose}>Cancel</button>
-            <button type="submit" className={styles.saveBtn}>Publish Notice</button>
+            <button type="submit" className={styles.saveBtn}>Submit for Approval</button>
           </div>
         </form>
       </div>

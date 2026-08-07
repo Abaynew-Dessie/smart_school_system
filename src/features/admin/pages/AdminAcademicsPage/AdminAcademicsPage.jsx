@@ -51,17 +51,12 @@ export const AdminAcademicsPage = () => {
         );
 
         if (idx !== -1) {
-          const replace = window.confirm(
-            `${sec.name} already exists in ${existing.gradeName}. Do you want to replace it with the new section?`
+          const old = sections[idx] || {};
+          sections = sections.map((s, i) =>
+            i === idx
+              ? { ...old, ...sec, totalStudents: old.totalStudents ?? sec.totalStudents }
+              : s
           );
-          if (replace) {
-            const old = sections[idx] || {};
-            sections = sections.map((s, i) =>
-              i === idx
-                ? { ...old, ...sec, totalStudents: old.totalStudents ?? sec.totalStudents }
-                : s
-            );
-          }
         } else {
           sections = [...sections, sec];
         }

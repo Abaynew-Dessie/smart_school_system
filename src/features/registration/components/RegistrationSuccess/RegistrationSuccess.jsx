@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { CheckCircle2, ArrowLeft, ArrowRight, GraduationCap, Sparkles } from "lucide-react";
+import { CheckCircle2, ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
+import { SchoolLogo } from "../../../../components/common/SchoolLogo/SchoolLogo";
 import styles from "./RegistrationSuccess.module.css";
 
 export const RegistrationSuccess = ({ trackingId, studentName }) => {
@@ -13,7 +14,7 @@ export const RegistrationSuccess = ({ trackingId, studentName }) => {
           <span className={styles.ringThree} />
         </div>
         <div className={styles.capIcon}>
-          <GraduationCap size={46} strokeWidth={1.6} color="#ffffff" />
+          <SchoolLogo size={46} />
         </div>
         <Sparkles size={18} className={styles.sparkle} />
         <Sparkles size={12} className={styles.sparkleTwo} />

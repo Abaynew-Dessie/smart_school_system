@@ -1,8 +1,11 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { BookOpen, GraduationCap, CreditCard, Calendar, Bus, Headphones } from 'lucide-react';
 import styles from './QuickLinksWidget.module.css';
 
 export const QuickLinksWidget = ({ links }) => {
+  const navigate = useNavigate();
+
   if (!links) return null;
 
   const renderLinkIcon = (icon) => {
@@ -22,7 +25,12 @@ export const QuickLinksWidget = ({ links }) => {
       <h3 className={styles.title}>Quick Links</h3>
       <div className={styles.grid}>
         {links.map((link) => (
-          <button key={link.id} className={styles.linkCard}>
+          <button
+            key={link.id}
+            className={styles.linkCard}
+            onClick={() => navigate(link.path)}
+            title={link.label}
+          >
             <div className={styles.iconWrapper}>{renderLinkIcon(link.icon)}</div>
             <span>{link.label}</span>
           </button>

@@ -70,3 +70,8 @@
 @media (max-width: 640px) {
   .eventsGrid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 480px) {
+  .eventImageHeader { height: 180px; }
+  .eventBody { padding: 14px; }
+}

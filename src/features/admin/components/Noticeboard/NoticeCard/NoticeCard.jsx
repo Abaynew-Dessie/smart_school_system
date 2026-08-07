@@ -1,9 +1,11 @@
 import React from 'react';
-import { Pin, Trash2, Calendar, Users, Globe, Lock } from 'lucide-react';
+import { Pin, Trash2, Calendar, Users, Globe, Lock, CheckCircle2, Hourglass } from 'lucide-react';
 import styles from './NoticeCard.module.css';
 
-export const NoticeCard = ({ notice, onTogglePin, onDelete }) => {
+export const NoticeCard = ({ notice, onTogglePin, onDelete, onApprove }) => {
   const isPrivate = notice.visibility === 'Private';
+  const isPending = notice.status === 'Pending';
+  const isApproved = notice.status === 'Approved' || notice.status === 'Published';
 
   return (
     <div className={`${styles.card} ${notice.isPinned ? styles.pinnedCard : ''}`}>
@@ -14,11 +16,26 @@ export const NoticeCard = ({ notice, onTogglePin, onDelete }) => {
               {isPrivate ? <Lock size={12} /> : <Globe size={12} />} {notice.visibility}
             </span>
             <span className={styles.audienceTag}><Users size={12} /> {notice.targetAudience}</span>
+            {isPending && (
+              <span className={styles.pendingTag}><Hourglass size={12} /> Pending</span>
+            )}
+            {isApproved && (
+              <span className={styles.approvedTag}><CheckCircle2 size={12} /> Approved</span>
+            )}
           </div>
           <h3 className={styles.title}>{notice.title}</h3>
         </div>
 
         <div className={styles.actions}>
+          {isPending && onApprove && (
+            <button
+              className={`${styles.iconBtn} ${styles.approveBtn}`}
+              title="Approve Announcement"
+              onClick={() => onApprove(notice.id)}
+            >
+              <CheckCircle2 size={14} />
+            </button>
+          )}
           <button
             className={`${styles.iconBtn} ${notice.isPinned ? styles.pinnedBtn : ''}`}
             title={notice.isPinned ? "Unpin Notice" : "Pin Notice"}

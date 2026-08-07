@@ -10,7 +10,6 @@ export const initialAcademicRecordsData = {
       term: "Spring 2024",
       attendance: "96%",
       progressStatus: "On Track",
-      finalGrade: "A",
       overallPercentage: 92,
       quizzes: [
         { title: "Quiz 1: Limits & Continuity", score: "18/20", percentage: "90%", date: "Feb 10, 2024" },
@@ -36,7 +35,6 @@ export const initialAcademicRecordsData = {
       term: "Spring 2024",
       attendance: "92%",
       progressStatus: "Good Standing",
-      finalGrade: "B+",
       overallPercentage: 87,
       quizzes: [
         { title: "Quiz 1: Periodic Table & Bonding", score: "16/20", percentage: "80%", date: "Feb 12, 2024" },
@@ -60,7 +58,6 @@ export const initialAcademicRecordsData = {
       term: "Spring 2024",
       attendance: "98%",
       progressStatus: "Excellent",
-      finalGrade: "A-",
       overallPercentage: 90,
       quizzes: [
         { title: "Quiz 1: Shakespeare Analysis", score: "19/20", percentage: "95%", date: "Feb 18, 2024" },
@@ -84,7 +81,6 @@ export const initialAcademicRecordsData = {
       term: "Spring 2024",
       attendance: "94%",
       progressStatus: "On Track",
-      finalGrade: "B+",
       overallPercentage: 86,
       quizzes: [
         { title: "Quiz 1: Kinematics", score: "17/20", percentage: "85%", date: "Feb 14, 2024" },
@@ -108,7 +104,6 @@ export const initialAcademicRecordsData = {
       term: "Spring 2024",
       attendance: "97%",
       progressStatus: "Excellent",
-      finalGrade: "A",
       overallPercentage: 93,
       quizzes: [
         { title: "Quiz 1: Programming Fundamentals", score: "19/20", percentage: "95%", date: "Feb 20, 2024" },
@@ -132,7 +127,6 @@ export const initialAcademicRecordsData = {
       term: "Spring 2024",
       attendance: "95%",
       progressStatus: "Good Standing",
-      finalGrade: "B",
       overallPercentage: 83,
       quizzes: [
         { title: "Quiz 1: Ancient Civilizations", score: "16/20", percentage: "80%", date: "Feb 22, 2024" },
@@ -153,7 +147,7 @@ export const initialAcademicRecordsData = {
       id: "rc-1",
       term: "Spring 2024",
       issuedDate: "June 01, 2024",
-      gpa: "3.75",
+      gpa: "88.5",
       conduct: "Excellent",
       status: "Published",
       fileName: "Spring_2024_Official_Report_Card.pdf"
@@ -162,7 +156,7 @@ export const initialAcademicRecordsData = {
       id: "rc-2",
       term: "Fall 2023",
       issuedDate: "December 20, 2023",
-      gpa: "3.80",
+      gpa: "89.2",
       conduct: "Excellent",
       status: "Published",
       fileName: "Fall_2023_Official_Report_Card.pdf"

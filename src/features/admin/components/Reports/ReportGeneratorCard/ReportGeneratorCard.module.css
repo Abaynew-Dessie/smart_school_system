@@ -107,3 +107,26 @@
 @keyframes spin {
   100% { transform: rotate(360deg); }
 }
+
+@media (max-width: 768px) {
+  .cardHeader {
+    flex-wrap: wrap;
+  }
+
+  .cardFooter {
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 16px;
+  }
+
+  .formatSelector {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+}

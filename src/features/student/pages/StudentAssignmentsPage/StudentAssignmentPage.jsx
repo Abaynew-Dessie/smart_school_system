@@ -12,6 +12,7 @@ import { StudentHeader } from '../../components/StudentHeader/StudentHeader';
 import { AssignmentFilters } from '../../components/Assignments/AssignmentFilters/AssignmentFilters';
 import { AssignmentCard } from '../../components/Assignments/AssignmentCard/AssignmentCard';
 import { SubmitAssignmentModal } from '../../components/Assignments/SubmitAssignmentModal/SubmitAssignmentModal';
+import { formatDateUTC } from '../../../../utils/dateTime';
 
 import styles from './StudentAssignmentPage.module.css';
 
@@ -41,7 +42,7 @@ export const StudentAssignmentsPage = () => {
   };
 
   const handleSubmissionSuccess = (assignmentId, fileName, notes) => {
-    const today = new Date().toLocaleDateString("en-US", {
+    const today = formatDateUTC(new Date(), {
       month: "short", day: "numeric", year: "numeric"
     });
 

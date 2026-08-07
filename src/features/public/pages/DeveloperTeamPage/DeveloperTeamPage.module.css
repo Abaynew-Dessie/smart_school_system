@@ -1,0 +1,77 @@
+.page {
+  width: 100%;
+  background-color: #f8fafc;
+  min-height: 100vh;
+}
+
+.mainContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 24px 96px 24px;
+}
+
+.sectionHeading {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.sectionBadge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #2563eb;
+  background: #dbeafe;
+  border-radius: 999px;
+  padding: 6px 16px;
+  margin-bottom: 14px;
+}
+
+.sectionTitle {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 12px 0;
+}
+
+.sectionDesc {
+  font-size: 15px;
+  color: #64748b;
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+@media (max-width: 992px) {
+  .teamGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .teamGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .teamGrid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .mainContainer { padding: 28px 20px 72px 20px; }
+}
+
+@media (max-width: 768px) {
+  .mainContainer { padding: 24px 16px 56px 16px; }
+  .sectionTitle { font-size: 28px; }
+}
+
+@media (max-width: 480px) {
+  .sectionTitle { font-size: 24px; }
+  .sectionDesc { font-size: 14px; }
+  .teamGrid { gap: 20px; }
+}

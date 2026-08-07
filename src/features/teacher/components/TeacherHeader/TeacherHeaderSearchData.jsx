@@ -1,12 +1,27 @@
 import { Search, Users, Calendar, FileText } from "lucide-react";
+import { classRosters } from "../AttendanceTracker/AttendanceData";
 
-export const searchIndex = [
-  { category: "Student", title: "Alice Johnson", subtitle: "Roll No 101", tab: "attendance" },
-  { category: "Student", title: "Ethan Hunt", subtitle: "Roll No 102", tab: "attendance" },
-  { category: "Student", title: "Sophia Martinez", subtitle: "Roll No 103", tab: "attendance" },
-  { category: "Student", title: "Liam Wilson", subtitle: "Roll No 104", tab: "attendance" },
-  { category: "Student", title: "Olivia Brown", subtitle: "Roll No 105", tab: "attendance" },
-  { category: "Student", title: "Noah Davis", subtitle: "Roll No 106", tab: "attendance" },
+const studentAvatars = [
+  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100",
+  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=100",
+  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100",
+  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100",
+  "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=100",
+  "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=100",
+  "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&q=80&w=100",
+];
+
+// Roster of students the teacher actually teaches (from their class rosters).
+export const teacherStudentRoster = Object.entries(classRosters).flatMap(
+  ([className, students], classIndex) =>
+    students.map((student, index) => ({
+      ...student,
+      className,
+      avatar: studentAvatars[(classIndex + index) % studentAvatars.length],
+    })),
+);
+
+const staticIndex = [
   { category: "Class", title: "Grade 10 - Physics", subtitle: "Lab 201", tab: "schedule" },
   { category: "Class", title: "Grade 11 - Chemistry", subtitle: "Room 104", tab: "schedule" },
   { category: "Class", title: "Grade 12 - Physics Advanced", subtitle: "Room 302", tab: "schedule" },
@@ -35,6 +50,16 @@ export const searchIndex = [
   { category: "Page", title: "Study Materials", subtitle: "Upload and manage resources", tab: "materials" },
   { category: "Page", title: "Messages", subtitle: "Chat with students and parents", tab: "messages" },
 ];
+
+const studentIndex = teacherStudentRoster.map((student) => ({
+  category: "Student",
+  title: student.name,
+  subtitle: `${student.className} • Roll ${student.rollNo}`,
+  tab: "messages",
+  student,
+}));
+
+export const searchIndex = [...staticIndex, ...studentIndex];
 
 export const categoryIcon = (category) => {
   switch (category) {

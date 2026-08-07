@@ -1,3 +1,4 @@
+import { PageHeader } from "../PageHeader/PageHeader";
 import styles from "./AttendanceTracker.module.css";
 import { classRosters } from "./AttendanceData";
 
@@ -8,34 +9,39 @@ export const AttendanceHeader = ({
   onClassChange,
 }) => {
   return (
-    <div className={styles.topBar}>
-      <div>
-        <h2 className={styles.title}>Attendance Management</h2>
-        <p className={styles.subtitle}>
-          Mark daily attendance for your active class
-        </p>
+    <>
+      <PageHeader
+        title="Attendance Management"
+        subtitle="Mark daily attendance for your active class"
+      />
+      <div className={styles.controlsBar}>
+        <div className={styles.controlGroup}>
+          <label htmlFor="attendance-date">Date</label>
+          <input
+            id="attendance-date"
+            type="date"
+            className={styles.dateInput}
+            value={selectedDate}
+            onChange={(e) => onDateChange(e.target.value)}
+          />
+        </div>
+        <div className={styles.controlGroup}>
+          <label htmlFor="attendance-class">Class / Grade</label>
+          <select
+            id="attendance-class"
+            className={styles.selectClass}
+            value={selectedClass}
+            onChange={onClassChange}
+          >
+            {Object.keys(classRosters).map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
-
-      <div className={styles.actions}>
-        <input
-          type="date"
-          value={selectedDate}
-          onChange={(e) => onDateChange(e.target.value)}
-          className={styles.dateInput}
-        />
-        <select
-          value={selectedClass}
-          onChange={onClassChange}
-          className={styles.selectClass}
-        >
-          {Object.keys(classRosters).map((name) => (
-            <option key={name} value={name}>
-              {name}
-            </option>
-          ))}
-        </select>
-      </div>
-    </div>
+    </>
   );
 };
 

@@ -14,7 +14,6 @@ export const AcademicDetailsSection = ({ profile, academic, guardian }) => {
         <div className={styles.list}>
           <div className={styles.row}><span>Gender:</span> <strong>{profile.gender}</strong></div>
           <div className={styles.row}><span>Date of Birth:</span> <strong>{profile.dateOfBirth}</strong></div>
-          <div className={styles.row}><span>Blood Group:</span> <strong>{profile.bloodGroup}</strong></div>
           <div className={styles.row}><span>Joining Date:</span> <strong>{profile.joiningDate}</strong></div>
         </div>
       </div>

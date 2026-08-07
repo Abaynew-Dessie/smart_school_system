@@ -5,12 +5,11 @@ import { DashboardWelcome } from "./DashboardWelcome";
 import { DashboardStats } from "./DashboardStats";
 import { DashboardTodayClasses } from "./DashboardTodayClasses";
 import { DashboardAnnouncements } from "./DashboardAnnouncements";
+import { getUTCWeekday, formatDateUTC } from "../../../../utils/dateTime";
 
 export const DashboardOverview = ({ data }) => {
-  const todayName = new Date().toLocaleDateString("en-US", {
-    weekday: "long",
-  });
-  const todayDate = new Date().toLocaleDateString("en-US", {
+  const todayName = getUTCWeekday();
+  const todayDate = formatDateUTC(new Date(), {
     month: "long",
     day: "numeric",
     year: "numeric",

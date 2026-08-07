@@ -15,6 +15,7 @@ export const DocumentUploadForm = ({ initialValues = {}, onNext, onBack }) => {
     photo: initialValues.photo || null,
     birthCertificate: initialValues.birthCertificate || null,
     transcript: initialValues.transcript || null,
+    paymentReceipt: initialValues.paymentReceipt || null,
   });
 
   const [errors, setErrors] = useState({});
@@ -40,6 +41,8 @@ export const DocumentUploadForm = ({ initialValues = {}, onNext, onBack }) => {
       newErrors.birthCertificate = "Birth certificate is required";
     if (!documents.transcript)
       newErrors.transcript = "Previous academic transcript is required";
+    if (!documents.paymentReceipt)
+      newErrors.paymentReceipt = "Payment receipt is required";
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -153,6 +156,13 @@ export const DocumentUploadForm = ({ initialValues = {}, onNext, onBack }) => {
           "transcript",
           "Academic Transcript / Grade Report",
           "Official report card or transcript from the most recent academic year.",
+          "PDF, PNG, or JPG (Max 5MB)",
+        )}
+
+        {renderUploadCard(
+          "paymentReceipt",
+          "Application / Tuition Payment Receipt",
+          "Proof of payment for the application fee or tuition. Accepted formats: PDF, PNG, or JPG (Max 5MB).",
           "PDF, PNG, or JPG (Max 5MB)",
         )}
       </div>

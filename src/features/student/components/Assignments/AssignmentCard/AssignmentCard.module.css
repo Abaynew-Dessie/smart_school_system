@@ -204,3 +204,16 @@
 .resubmitBtn:hover {
   background: #e2e8f0;
 }
+
+@media (max-width: 768px) {
+  .card { padding: 16px; }
+  .cardHeader { flex-direction: column; gap: 10px; }
+  .cardFooter { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .actionButtons { width: 100%; }
+  .actionButtons button { flex: 1; justify-content: center; }
+  .attachmentBox { width: 100%; flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+  .statusGroup { flex-wrap: wrap; }
+}

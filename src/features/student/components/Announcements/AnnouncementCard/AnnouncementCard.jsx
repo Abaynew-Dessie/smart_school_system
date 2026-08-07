@@ -1,8 +1,8 @@
 import React from 'react';
-import { Pin, Calendar, User, Paperclip, ChevronRight, AlertOctagon, Globe, BookOpen } from 'lucide-react';
+import { Pin, Calendar, User, Paperclip, ChevronRight, AlertOctagon, Globe, BookOpen, Check, MailOpen } from 'lucide-react';
 import styles from './AnnouncementCard.module.css';
 
-export const AnnouncementCard = ({ announcement, onClick }) => {
+export const AnnouncementCard = ({ announcement, onClick, onMarkRead }) => {
   const getTypeBadgeStyle = (type) => {
     switch (type) {
       case 'Emergency Notice': return styles.badgeEmergency;
@@ -23,7 +23,7 @@ export const AnnouncementCard = ({ announcement, onClick }) => {
 
   return (
     <div
-      className={`${styles.card} ${announcement.isPinned ? styles.pinnedCard : ''} ${announcement.type === 'Emergency Notice' ? styles.emergencyCard : ''}`}
+      className={`${styles.card} ${announcement.isPinned ? styles.pinnedCard : ''} ${announcement.type === 'Emergency Notice' ? styles.emergencyCard : ''} ${announcement.read ? styles.readCard : ''}`}
       onClick={onClick}
     >
       <div className={styles.cardHeader}>
@@ -37,11 +37,18 @@ export const AnnouncementCard = ({ announcement, onClick }) => {
           )}
         </div>
 
-        {announcement.isPinned && (
-          <span className={styles.pinnedLabel}>
-            <Pin size={12} /> Pinned
-          </span>
-        )}
+        <div className={styles.headerRight}>
+          {!announcement.read && (
+            <span className={styles.newBadge}>
+              <MailOpen size={11} /> New
+            </span>
+          )}
+          {announcement.isPinned && (
+            <span className={styles.pinnedLabel}>
+              <Pin size={12} /> Pinned
+            </span>
+          )}
+        </div>
       </div>
 
       <h3 className={styles.title}>{announcement.title}</h3>
@@ -58,9 +65,22 @@ export const AnnouncementCard = ({ announcement, onClick }) => {
           )}
         </div>
 
-        <button className={styles.readMoreBtn}>
-          Read Details <ChevronRight size={14} />
-        </button>
+        <div className={styles.footerActions}>
+          {!announcement.read && (
+            <button
+              className={styles.markReadBtn}
+              onClick={(e) => {
+                e.stopPropagation();
+                onMarkRead?.(announcement);
+              }}
+            >
+              <Check size={13} /> Mark as read
+            </button>
+          )}
+          <button className={styles.readMoreBtn}>
+            Read Details <ChevronRight size={14} />
+          </button>
+        </div>
       </div>
     </div>
   );

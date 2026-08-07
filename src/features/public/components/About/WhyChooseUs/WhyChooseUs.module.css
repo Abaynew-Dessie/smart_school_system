@@ -50,3 +50,9 @@
 @media (max-width: 640px) {
   .pointsGrid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 480px) {
+  .section { margin-bottom: 40px; }
+  .whyContent h2 { font-size: 21px; }
+  .buildingImageWrapper img { height: 200px; }
+}

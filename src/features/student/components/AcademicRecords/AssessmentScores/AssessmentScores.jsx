@@ -10,7 +10,7 @@ export const AssessmentScores = ({ subject }) => {
       <div className={styles.cardHeader}>
         <div>
           <h3>Detailed Grades & Progress: {subject.name} ({subject.code})</h3>
-          <p>Teacher: {subject.teacher} • Overall Percentage: {subject.overallPercentage}% ({subject.finalGrade})</p>
+          <p>Teacher: {subject.teacher} • Overall Percentage: {subject.overallPercentage}%</p>
         </div>
       </div>
 

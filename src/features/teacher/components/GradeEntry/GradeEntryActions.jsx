@@ -1,7 +1,6 @@
 import {
   COMPONENTS,
   computeTotal,
-  getLetterGrade,
   isComplete,
 } from "./GradeEntryData";
 
@@ -23,14 +22,11 @@ export const exportGradesCsv = (selectedClass, grades, marksMax) => {
     "Student Name",
     ...COMPONENTS.map((c) => `${c.label} (out of ${marksMax[c.key]})`),
     "Total %",
-    "Letter Grade",
   ].join(",");
   const rows = grades.map((row) => {
     const total = computeTotal(row, marksMax);
     const scores = COMPONENTS.map((c) => parseFloat(row[c.key]) || 0).join(",");
-    return `${row.name},${scores},${total}%,${
-      isComplete(row) ? getLetterGrade(total) : "-"
-    }`;
+    return `${row.name},${scores},${total}%`;
   });
 
   const csv = [header, ...rows].join("\n");

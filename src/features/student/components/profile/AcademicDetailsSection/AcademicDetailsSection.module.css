@@ -49,4 +49,5 @@
 
 @media (max-width: 768px) {
   .gridTwo { grid-template-columns: 1fr; }
+  .card { padding: 16px; }
 }

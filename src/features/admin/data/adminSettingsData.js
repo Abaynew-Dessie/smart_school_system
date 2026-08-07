@@ -10,7 +10,7 @@ export const initialSchoolProfile = {
 export const initialAcademicRules = {
   activeAcademicYear: "2026 - 2027",
   activeSemester: "Fall Semester",
-  gradingScale: "Letter Grade (A, B, C, D, F)",
+  gradingScale: "Percentage (0-100%)",
   passingGradePercentage: 60,
   attendanceWarningThreshold: 85 // %
 };

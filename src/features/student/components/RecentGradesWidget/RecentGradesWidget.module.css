@@ -78,3 +78,9 @@
   width: 36px;
   text-align: right;
 }
+
+@media (max-width: 768px) {
+  .container { padding: 16px; }
+  .row { flex-wrap: wrap; gap: 8px; }
+  .scoreGroup { gap: 10px; }
+}

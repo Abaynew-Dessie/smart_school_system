@@ -1,8 +1,6 @@
 export const initialGradesData = {
   summary: {
-    gpa: "3.75",
-    gpaGrade: "A",
-    totalCredits: 24,
+    average: "88.5",
     classRank: "5th of 120",
     standing: "Honor Roll"
   },
@@ -15,7 +13,6 @@ export const initialGradesData = {
       teacher: "Mr. David Smith",
       credits: 4,
       percentage: 92,
-      letterGrade: "A",
       status: "Passed",
       term: "Spring 2024",
       assessments: [
@@ -32,7 +29,6 @@ export const initialGradesData = {
       teacher: "Ms. Sarah Johnson",
       credits: 4,
       percentage: 87,
-      letterGrade: "B+",
       status: "Passed",
       term: "Spring 2024",
       assessments: [
@@ -48,7 +44,6 @@ export const initialGradesData = {
       teacher: "Ms. Emily Davis",
       credits: 3,
       percentage: 90,
-      letterGrade: "A-",
       status: "Passed",
       term: "Spring 2024",
       assessments: [
@@ -64,7 +59,6 @@ export const initialGradesData = {
       teacher: "Mr. James Wilson",
       credits: 4,
       percentage: 85,
-      letterGrade: "B",
       status: "Passed",
       term: "Spring 2024",
       assessments: [

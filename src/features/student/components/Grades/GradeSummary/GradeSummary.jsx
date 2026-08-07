@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, BookOpen, Trophy, Star } from 'lucide-react';
+import { Award, Trophy, Star } from 'lucide-react';
 import styles from './GradeSummary.module.css';
 
 export const GradeSummary = ({ summary }) => {
@@ -7,22 +7,13 @@ export const GradeSummary = ({ summary }) => {
     <div className={styles.grid}>
       <div className={`${styles.card} ${styles.primaryCard}`}>
         <div className={styles.cardHeader}>
-          <span>Cumulative GPA</span>
+          <span>Overall Average</span>
           <Award size={20} className={styles.iconPrimary} />
         </div>
         <div className={styles.cardValue}>
-          {summary.gpa} <span className={styles.subBadge}>Grade {summary.gpaGrade}</span>
+          {summary.average}%
         </div>
-        <span className={styles.cardSubtext}>Scale: 4.0 Max</span>
-      </div>
-
-      <div className={styles.card}>
-        <div className={styles.cardHeader}>
-          <span>Total Credits Earned</span>
-          <BookOpen size={20} className={styles.iconSuccess} />
-        </div>
-        <div className={styles.cardValue}>{summary.totalCredits}</div>
-        <span className={styles.cardSubtext}>Completed Units</span>
+        <span className={styles.cardSubtext}>Out of 100%</span>
       </div>
 
       <div className={styles.card}>

@@ -45,19 +45,6 @@ export const classGradeData = {
   ]),
 };
 
-export const getLetterGrade = (total) => {
-  if (total >= 90) return "A+";
-  if (total >= 85) return "A";
-  if (total >= 80) return "A-";
-  if (total >= 75) return "B+";
-  if (total >= 70) return "B";
-  if (total >= 65) return "B-";
-  if (total >= 60) return "C+";
-  if (total >= 50) return "C";
-  if (total >= 40) return "D";
-  return "F";
-};
-
 export const round1 = (n) => Math.round(n * 10) / 10;
 
 export const computeTotal = (row, marksMax) => {

@@ -11,8 +11,15 @@ export const GradeEntry = () => {
   const [selectedClass, setSelectedClass] = useState("Grade 10 - Physics");
   const [marksMax, setMarksMax] = useState(DEFAULT_MAX);
   const [grades, setGrades] = useState(classGradeData["Grade 10 - Physics"]);
+  const [query, setQuery] = useState("");
   const [message, setMessage] = useState(null);
   const [error, setError] = useState("");
+
+  const filteredGrades = grades.filter((row) => {
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    return row.name.toLowerCase().includes(q);
+  });
 
   const handleClassChange = (e) => {
     const className = e.target.value;
@@ -61,10 +68,20 @@ export const GradeEntry = () => {
     setTimeout(() => setMessage(null), 4000);
   };
 
-  const handleReset = () => {
-    setGrades(classGradeData[selectedClass].map((g) => ({ ...g })));
-    setMessage(null);
+  const handleSubmit = () => {
+    const err = validateGrades(grades, marksMax);
+    if (err) {
+      setError(err);
+      setMessage(null);
+      return;
+    }
+    localStorage.setItem(
+      "grade_records",
+      JSON.stringify({ class: selectedClass, marksMax, grades }),
+    );
     setError("");
+    setMessage(`Grades submitted successfully for ${selectedClass}.`);
+    setTimeout(() => setMessage(null), 4000);
   };
 
   const handleExport = () => exportGradesCsv(selectedClass, grades, marksMax);
@@ -77,15 +94,17 @@ export const GradeEntry = () => {
         onClassChange={handleClassChange}
         onSave={handleSave}
         onExport={handleExport}
+        query={query}
+        onQueryChange={setQuery}
       />
       {message && <div className={styles.alertSuccess}>{message}</div>}
       {error && <div className={styles.alertError}>{error}</div>}
       <GradeEntryConfig marksMax={marksMax} onMaxChange={handleMaxChange} />
       <GradeEntryTable
-        grades={grades}
+        grades={filteredGrades}
         marksMax={marksMax}
         onChange={handleChange}
-        onReset={handleReset}
+        onSubmit={handleSubmit}
       />
     </div>
   );

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 // Data
-import { initialAnnouncementsData } from '../../data/studentAnnouncementsData';
+import { useRoleAnnouncements, noticesStore } from '../../../admin/data/noticesStore';
 import { studentDashboardData } from '../../data/studentDashboardData';
 
 // Shared Layout
@@ -16,11 +16,21 @@ import { AnnouncementModal } from '../../components/Announcements/AnnouncementMo
 import styles from './StudentAnnouncementPage.module.css';
 
 export const StudentAnnouncementsPage = () => {
-  const [announcements] = useState(initialAnnouncementsData);
+  const { announcements } = useRoleAnnouncements('student');
   const [activeType, setActiveType] = useState('All');
   const [activePriority, setActivePriority] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedAnnouncement, setSelectedAnnouncement] = useState(null);
+
+  // Handle Opening & Mark as Read
+  const handleOpenAnnouncement = (item) => {
+    setSelectedAnnouncement(item);
+    handleMarkRead(item);
+  };
+
+  const handleMarkRead = (item) => {
+    if (!item.read) noticesStore.markAnnouncementRead(item.id, 'student');
+  };
 
   // Filter Logic
   const filteredAnnouncements = announcements.filter((item) => {
@@ -62,7 +72,8 @@ export const StudentAnnouncementsPage = () => {
                 <AnnouncementCard
                   key={item.id}
                   announcement={item}
-                  onClick={() => setSelectedAnnouncement(item)}
+                  onClick={() => handleOpenAnnouncement(item)}
+                  onMarkRead={handleMarkRead}
                 />
               ))
             ) : (

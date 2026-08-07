@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 // Data
-import { initialMessagesData } from '../../data/studentMessagesData';
+import { useStudentActivity, studentActivityStore } from '../../data/studentActivityStore';
 import { studentDashboardData } from '../../data/studentDashboardData';
 
 // Shared Layout
@@ -13,23 +13,22 @@ import { MessageSidebar } from '../../components/Messages/MessageSidebar/Message
 import { MessageThread } from '../../components/Messages/MessageThread/MessageThread';
 
 import styles from './StudentMessagePage.module.css';
+import { formatTimeUTC } from '../../../../utils/dateTime';
 
 export const StudentMessagesPage = () => {
-  const [threads, setThreads] = useState(initialMessagesData);
-  const [activeThreadId, setActiveThreadId] = useState(initialMessagesData[0].id);
+  const { messages } = useStudentActivity();
+  const [activeThreadId, setActiveThreadId] = useState(messages[0]?.id);
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
   // Handle Thread Select & Mark as Read
   const handleSelectThread = (threadId) => {
     setActiveThreadId(threadId);
-    setThreads((prev) =>
-      prev.map((t) => (t.id === threadId ? { ...t, isUnread: false } : t))
-    );
+    studentActivityStore.markMessageRead(threadId);
   };
 
   // Filter Logic
-  const filteredThreads = threads.filter((t) => {
+  const filteredThreads = messages.filter((t) => {
     const matchesCategory =
       activeCategory === 'All' || t.category === activeCategory;
     const matchesSearch =
@@ -39,28 +38,18 @@ export const StudentMessagesPage = () => {
     return matchesCategory && matchesSearch;
   });
 
-  const activeThread = threads.find((t) => t.id === activeThreadId);
+  const activeThread = messages.find((t) => t.id === activeThreadId);
 
   // Send Reply Logic
   const handleSendReply = (threadId, text) => {
     const newMsg = {
       id: `m-${Date.now()}`,
       sender: "You",
-      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      time: formatTimeUTC(),
       text: text
     };
 
-    setThreads((prev) =>
-      prev.map((t) =>
-        t.id === threadId
-          ? {
-              ...t,
-              timestamp: "Just now",
-              messages: [...t.messages, newMsg]
-            }
-          : t
-      )
-    );
+    studentActivityStore.sendReply(threadId, newMsg);
   };
 
   return (

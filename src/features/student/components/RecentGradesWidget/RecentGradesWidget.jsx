@@ -9,7 +9,7 @@ export const RecentGradesWidget = ({ grades }) => {
     <div className={styles.container}>
       <div className={styles.header}>
         <h3>Recent Grades</h3>
-        <Link to="/student/grades" className={styles.linkBtn}>View All</Link>
+        <Link to="/student/academic-records" className={styles.linkBtn}>View All</Link>
       </div>
 
       <div className={styles.list}>

@@ -55,3 +55,11 @@
 .orange { color: #ea580c; }
 .purple { color: #9333ea; }
 .pink { color: #e11d48; }
+
+@media (max-width: 768px) {
+  .container { padding: 16px; }
+}
+
+@media (max-width: 480px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}

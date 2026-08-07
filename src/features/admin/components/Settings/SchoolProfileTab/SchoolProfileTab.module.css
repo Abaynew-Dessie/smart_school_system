@@ -27,3 +27,9 @@
   font-size: 13px;
   outline: none;
 }
+
+@media (max-width: 768px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+}

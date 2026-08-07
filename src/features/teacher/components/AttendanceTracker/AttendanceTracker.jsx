@@ -6,9 +6,10 @@ import { AttendanceHeader } from "./AttendanceHeader";
 import { AttendanceSummary } from "./AttendanceSummary";
 import { AttendanceTable } from "./AttendanceTable";
 import { AttendanceFooter } from "./AttendanceFooter";
+import { getUTCDateString } from "../../../../utils/dateTime";
 
 export const AttendanceTracker = ({ students: initialStudents }) => {
-  const today = new Date().toISOString().split("T")[0];
+  const today = getUTCDateString();
   const [selectedClass, setSelectedClass] = useState("Grade 10 - Physics");
   const [selectedDate, setSelectedDate] = useState(today);
   const [students, setStudents] = useState(

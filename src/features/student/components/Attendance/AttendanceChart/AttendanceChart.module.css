@@ -87,3 +87,18 @@
   color: #64748b;
   font-weight: 500;
 }
+
+@media (max-width: 768px) {
+  .chartCard { padding: 16px; }
+  .chartHeader { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .selectDropdown { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .barGraphContainer {
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-right: 0;
+  }
+  .barColumn { min-width: 34px; }
+}

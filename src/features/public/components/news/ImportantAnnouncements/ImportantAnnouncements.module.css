@@ -61,3 +61,8 @@
 @media (max-width: 640px) {
   .announcementsGrid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 480px) {
+  .announcementCard { padding: 14px; }
+  .annMeta { flex-wrap: wrap; }
+}

@@ -1,0 +1,201 @@
+.pageLayout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.mainWrapper {
+  flex: 1;
+  margin-left: var(--sidebar-width, 250px);
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  padding: 24px;
+  max-width: 1100px;
+}
+
+.headerTitle {
+  margin-bottom: 20px;
+}
+
+.headerTitle h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+}
+
+.headerTitle p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.cardIcon {
+  color: #0284c7;
+  flex-shrink: 0;
+}
+
+.cardHeader h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 2px 0;
+}
+
+.cardHeader p {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+}
+
+.prefList {
+  display: flex;
+  flex-direction: column;
+}
+
+.prefRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.prefRow:last-child {
+  border-bottom: none;
+}
+
+.prefInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prefIcon {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.prefLabel {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.prefDesc {
+  display: block;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.toggleOn {
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: #0284c7;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.toggleOff {
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.toggleDot {
+  position: absolute;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: left 0.2s;
+}
+
+.toggleOn .toggleDot {
+  left: 21px;
+}
+
+.toggleOff .toggleDot {
+  left: 3px;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .mainWrapper {
+    margin-left: 0;
+  }
+
+  .content,
+  .pageContent {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .headerTitle h2 { font-size: 19px; }
+  .prefRow { flex-wrap: wrap; gap: 8px; }
+}

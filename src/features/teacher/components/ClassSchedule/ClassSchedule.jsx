@@ -5,11 +5,12 @@ import { ClassScheduleHeader } from "./ClassScheduleHeader";
 import { ClassScheduleDayTabs } from "./ClassScheduleDayTabs";
 import { ClassScheduleGrid } from "./ClassScheduleGrid";
 import { ClassScheduleList } from "./ClassScheduleList";
+import { getUTCWeekday } from "../../../../utils/dateTime";
 
 const days = Object.keys(weeklySchedule);
 
 export const ClassSchedule = () => {
-  const todayName = new Date().toLocaleDateString("en-US", { weekday: "long" });
+  const todayName = getUTCWeekday();
   const [selectedDay, setSelectedDay] = useState(
     days.includes(todayName) ? todayName : "Monday",
   );

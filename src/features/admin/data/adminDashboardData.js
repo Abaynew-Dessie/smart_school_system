@@ -18,6 +18,7 @@ export const adminDashboardData = {
     { label: "Registrations", path: "/admin/registration", icon: "ClipboardList", badge: String(pendingRegistrationCount) },
     { label: "Academic Setup", path: "/admin/academics", icon: "BookOpen" },
     { label: "Announcements", path: "/admin/noticeboard", icon: "Megaphone" },
+    { label: "Messages", path: "/admin/messages", icon: "MessageSquare", badge: "0" },
     { label: "Reports & Analytics", path: "/admin/reports", icon: "BarChart3" },
     { label: "System Settings", path: "/admin/settings", icon: "Settings" }
   ],

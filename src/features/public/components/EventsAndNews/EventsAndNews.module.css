@@ -107,3 +107,39 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 480px) {
+  .card {
+    padding: 20px 16px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .eventItem,
+  .newsItem {
+    gap: 14px;
+  }
+
+  .dateBox {
+    min-width: 64px;
+    padding: 12px 14px;
+  }
+
+  .meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .newsTitle {
+    font-size: 15px;
+  }
+}

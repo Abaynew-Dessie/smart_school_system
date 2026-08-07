@@ -5,6 +5,7 @@ import styles from "./TeacherPortal.module.css";
 import TeacherSidebar from "../../features/teacher/components/TeacherSidebar/TeacherSidebar";
 import TeacherHeader from "../../features/teacher/components/TeacherHeader/TeacherHeader";
 import DashboardOverview from "../../features/teacher/components/DashboardOverview/DashboardOverview";
+import TeacherAnnouncements from "../../features/teacher/components/TeacherAnnouncements/TeacherAnnouncements";
 import AttendanceTracker from "../../features/teacher/components/AttendanceTracker/AttendanceTracker";
 import GradeEntry from "../../features/teacher/components/GradeEntry/GradeEntry";
 import ClassSchedule from "../../features/teacher/components/ClassSchedule/ClassSchedule";
@@ -28,12 +29,14 @@ export const TeacherPortal = () => {
         <TeacherHeader
           profile={profile}
           setActiveTab={setActiveTab}
+          activeTab={activeTab}
         />
 
         <main className={styles.viewBody}>
           {activeTab === "dashboard" && (
             <DashboardOverview data={mockTeacherData} />
           )}
+          {activeTab === "announcements" && <TeacherAnnouncements />}
           {activeTab === "attendance" && (
             <AttendanceTracker students={mockTeacherData.studentsAttendance} />
           )}

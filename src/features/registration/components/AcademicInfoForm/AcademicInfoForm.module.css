@@ -41,7 +41,7 @@
 
 .formGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px 24px;
 }
 
@@ -105,6 +105,12 @@
   color: #ef4444;
 }
 
+.hint {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
 /* Action Buttons */
 .actions {
   display: flex;
@@ -160,5 +166,19 @@
   }
   .fullWidth {
     grid-column: span 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .formTitle {
+    font-size: 20px;
+  }
+  .btnGroup {
+    flex-direction: column;
+  }
+  .nextBtn,
+  .backBtn {
+    width: 100%;
+    justify-content: center;
   }
 }

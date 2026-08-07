@@ -30,6 +30,34 @@
   margin-bottom: 10px;
 }
 
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.newBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  background: #2563eb;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.readCard {
+  opacity: 0.72;
+}
+
+.readCard .title {
+  color: #475569;
+}
+
 .badgesGroup {
   display: flex;
   gap: 8px;
@@ -126,4 +154,41 @@
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.markReadBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.markReadBtn:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+@media (max-width: 768px) {
+  .card { padding: 14px 16px; }
+  .title { font-size: 15px; }
+  .cardHeader { flex-wrap: wrap; gap: 8px; }
+}
+
+@media (max-width: 480px) {
+  .metaLeft { flex-wrap: wrap; gap: 10px; }
+  .footerActions { width: 100%; justify-content: space-between; }
 }

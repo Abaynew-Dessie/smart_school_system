@@ -3,17 +3,25 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, CalendarCheck, FileText, GraduationCap, ScrollText,
   Calendar, Mail, Bell, BookOpen, Users, Settings, ChevronDown,
-  ChevronUp, LogOut, User, Pencil, Construction, Mail as MailIcon, X
+  ChevronUp, ChevronLeft, ChevronRight, LogOut, User, Pencil, Mail as MailIcon,
+  Library
 } from 'lucide-react';
 import { initialStudentProfileData } from '../../data/studentProfileData';
+import { useStudentActivity } from '../../data/studentActivityStore';
+import { useRoleAnnouncements } from '../../../admin/data/noticesStore';
+import { useSidebar } from '../../../../context/SidebarContext';
+import { SchoolLogo } from '../../../../components/common/SchoolLogo/SchoolLogo';
+import { X } from 'lucide-react';
 import styles from './StudentSidebar.module.css';
 
 export const StudentSidebar = ({ student, navItems }) => {
   const [profileOpen, setProfileOpen] = useState(false);
-  const [showEditNotice, setShowEditNotice] = useState(false);
   const profileRef = useRef(null);
   const navigate = useNavigate();
+  const { collapsed, toggle, mobileOpen, closeMobile } = useSidebar();
 
+  const { unreadMessageCount } = useStudentActivity();
+  const { unreadCount: unreadAnnouncementCount } = useRoleAnnouncements('student');
   const profileData = initialStudentProfileData;
 
   const getIcon = (name) => {
@@ -27,17 +35,23 @@ export const StudentSidebar = ({ student, navItems }) => {
       case 'Mail': return <Mail size={18} />;
       case 'Bell': return <Bell size={18} />;
       case 'BookOpen': return <BookOpen size={18} />;
+      case 'Library': return <Library size={18} />;
       case 'Users': return <Users size={18} />;
       case 'Settings': return <Settings size={18} />;
       default: return <LayoutDashboard size={18} />;
     }
   };
 
+  const getBadge = (item) => {
+    if (item.path === '/student/messages') return unreadMessageCount;
+    if (item.path === '/student/announcements') return unreadAnnouncementCount;
+    return item.badge || 0;
+  };
+
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (profileRef.current && !profileRef.current.contains(event.target)) {
         setProfileOpen(false);
-        setShowEditNotice(false);
       }
     };
 
@@ -47,11 +61,11 @@ export const StudentSidebar = ({ student, navItems }) => {
 
   const toggleProfile = () => {
     setProfileOpen((prev) => !prev);
-    setShowEditNotice(false);
   };
 
   const handleEditClick = () => {
-    setShowEditNotice((prev) => !prev);
+    setProfileOpen(false);
+    navigate('/student/profile');
   };
 
   const handleLogout = () => {
@@ -59,30 +73,61 @@ export const StudentSidebar = ({ student, navItems }) => {
   };
 
   return (
-    <aside className={styles.sidebar}>
-      {/* Brand Header */}
+    <>
+      <div
+        className={`${styles.backdrop} ${mobileOpen ? styles.backdropVisible : ''}`}
+        onClick={closeMobile}
+        aria-hidden="true"
+      />
+      <aside className={`${styles.sidebar} ${collapsed ? styles.collapsed : ''} ${mobileOpen ? styles.mobileOpen : ''}`}>
+        <button
+          className={styles.mobileCloseBtn}
+          onClick={closeMobile}
+          aria-label="Close menu"
+          title="Close menu"
+        >
+          <X size={20} />
+        </button>
+        {/* Brand Header */}
       <div className={styles.brandHeader}>
-        <div className={styles.logoIcon}>🎓</div>
-        <div>
+        <div className={styles.logoIcon}>
+          <SchoolLogo size={24} />
+        </div>
+        <div className={styles.brandText}>
           <h2 className={styles.brandTitle}>Smart High School</h2>
           <span className={styles.brandSub}>Excellence in Education</span>
         </div>
+        <button
+          className={styles.collapseBtn}
+          onClick={toggle}
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        >
+          {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+        </button>
       </div>
 
       {/* Navigation Items */}
       <nav className={styles.navMenu}>
-        {navItems?.map((item) => (
-          <NavLink
-            key={item.id}
-            to={item.path}
-            end
-            className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ''}`}
-          >
-            <span className={styles.icon}>{getIcon(item.icon)}</span>
-            <span className={styles.label}>{item.label}</span>
-            {item.badge && <span className={styles.badge}>{item.badge}</span>}
-          </NavLink>
-        ))}
+        {navItems?.map((item) => {
+          const badge = getBadge(item);
+          return (
+            <NavLink
+              key={item.id}
+              to={item.path}
+              end
+              title={collapsed ? item.label : undefined}
+              className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ''}`}
+            >
+              <span className={styles.icon}>
+                {getIcon(item.icon)}
+                {collapsed && badge > 0 && <span className={styles.badge}>{badge}</span>}
+              </span>
+              <span className={styles.label}>{item.label}</span>
+              {!collapsed && badge > 0 && <span className={styles.badge}>{badge}</span>}
+            </NavLink>
+          );
+        })}
       </nav>
 
       {/* User Footer Profile */}
@@ -130,17 +175,10 @@ export const StudentSidebar = ({ student, navItems }) => {
                 <LogOut size={14} /> Logout
               </button>
             </div>
-
-            {showEditNotice && (
-              <div className={styles.editNotice}>
-                <Construction size={14} />
-                <span>Edit Profile is under construction.</span>
-                <button className={styles.noticeClose} onClick={() => setShowEditNotice(false)} aria-label="Close"><X size={12} /></button>
-              </div>
-            )}
           </div>
         )}
       </div>
-    </aside>
+      </aside>
+    </>
   );
 };

@@ -127,3 +127,11 @@
   font-size: 11px;
   font-weight: 600;
 }
+
+@media (max-width: 768px) {
+  .container { padding: 16px; }
+  .row { flex-wrap: wrap; gap: 8px; }
+  .leftGroup { width: 100%; justify-content: space-between; }
+  .centerGroup { width: 100%; padding: 0; }
+  .rightGroup { width: 100%; justify-content: flex-end; }
+}

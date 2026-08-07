@@ -5,7 +5,6 @@ export const initialStudentProfileData = {
     grade: "Grade 10 - Section A",
     gender: "Male",
     dateOfBirth: "October 14, 2008",
-    bloodGroup: "O+",
     joiningDate: "August 2022",
     avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300"
   },
@@ -16,7 +15,7 @@ export const initialStudentProfileData = {
   },
   academic: {
     advisor: "Dr. Sarah Jenkins",
-    currentGpa: "3.75",
+    currentAverage: "88.5%",
     totalCredits: "28 / 32",
     academicStatus: "Good Standing",
     houseGroup: "Blue Eagles"

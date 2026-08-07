@@ -24,8 +24,8 @@ export const ProfileHeader = ({ profile, academic }) => {
         <div className={styles.gpaBox}>
           <Award size={20} className={styles.awardIcon} />
           <div>
-            <span className={styles.gpaVal}>{academic.currentGpa}</span>
-            <span className={styles.gpaLabel}>Overall GPA</span>
+            <span className={styles.gpaVal}>{academic.currentAverage}</span>
+            <span className={styles.gpaLabel}>Overall Average</span>
           </div>
         </div>
       </div>

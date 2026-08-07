@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { GraduationCap, HelpCircle } from "lucide-react";
+import { HelpCircle } from "lucide-react";
+import { SchoolLogo } from "../../components/common/SchoolLogo/SchoolLogo";
 import { RegistrationStepper } from "../../features/registration/components/RegistrationStepper/RegistrationStepper";
 import { PersonalInfoForm } from "../../features/registration/components/PersonalInfoForm/PersonalInfoForm";
 import { ParentInfoForm } from "../../features/registration/components/ParentInfoForm/ParentInfoForm";
@@ -70,7 +71,7 @@ export const Registration = () => {
         <div className={styles.brandGroup}>
           <div className={styles.brandLogo}>
             <div className={styles.logoIcon}>
-              <GraduationCap size={26} />
+              <SchoolLogo size={28} />
             </div>
             <div className={styles.brandText}>
               <h1>Smart High School</h1>

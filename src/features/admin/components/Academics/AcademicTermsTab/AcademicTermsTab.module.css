@@ -245,3 +245,31 @@
 .setBtn:hover {
   background: #e2e8f0;
 }
+
+@media (max-width: 768px) {
+  .formGrid {
+    flex-direction: column;
+  }
+
+  .formGrid input,
+  .formGrid select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .examForm select,
+  .examForm input {
+    min-width: 100%;
+  }
+
+  .examRow {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

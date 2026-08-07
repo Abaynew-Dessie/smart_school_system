@@ -114,3 +114,9 @@
   padding: 40px;
   color: #94a3b8;
 }
+
+@media (max-width: 768px) {
+  .table {
+    min-width: 640px;
+  }
+}

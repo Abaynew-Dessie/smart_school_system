@@ -316,6 +316,23 @@
 .notificationIconStudent { background: #ecfdf5; color: #059669; }
 .notificationIconAnnouncement { background: #f5f3ff; color: #7c3aed; }
 .notificationIconReport { background: #fef3c7; color: #d97706; }
+.notificationIconMessage { background: #dbeafe; color: #2563eb; }
+
+.noMessages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 28px 16px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.noMessages span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+}
 
 .notificationContent {
   flex: 1;
@@ -515,4 +532,39 @@
   height: 1px;
   background: #f1f5f9;
   margin: 4px 0;
+}
+
+@media (max-width: 768px) {
+  .notificationDropdown,
+  .profileDropdown {
+    position: fixed;
+    top: 58px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+  }
+
+  .notificationList {
+    max-height: none;
+  }
+
+  .dateBadge {
+    padding: 6px 8px;
+  }
+
+  .dateBadge span {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .dateBadge {
+    display: none;
+  }
 }

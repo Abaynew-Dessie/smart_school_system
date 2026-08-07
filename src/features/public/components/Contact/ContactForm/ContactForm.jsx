@@ -1,20 +1,27 @@
 import React, { useState } from 'react';
 import { Send } from 'lucide-react';
+import { messagesStore } from '../../../../admin/data/messagesStore';
 import styles from './ContactForm.module.css';
 
+const initialFormState = (subject) => ({
+  fullName: '',
+  email: '',
+  phone: '',
+  subject: subject || 'General Inquiry',
+  message: '',
+});
+
 export const ContactForm = ({ formData }) => {
-  const [formState, setFormState] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    subject: formData?.subjectOptions?.[0] || 'General Inquiry',
-    message: '',
-  });
+  const [formState, setFormState] = useState(() =>
+    initialFormState(formData?.subjectOptions?.[0])
+  );
 
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    messagesStore.addMessage(formState);
+    setFormState(initialFormState(formData?.subjectOptions?.[0]));
     setSubmitted(true);
     setTimeout(() => setSubmitted(false), 4000);
   };
