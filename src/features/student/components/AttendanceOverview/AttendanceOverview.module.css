@@ -95,3 +95,14 @@
 .green { color: #16a34a; }
 .red { color: #dc2626; }
 .yellow { color: #d97706; }
+
+@media (max-width: 768px) {
+  .container { padding: 16px; }
+  .header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .summaryGrid { gap: 8px; }
+}
+
+@media (max-width: 480px) {
+  .summaryGrid { grid-template-columns: 1fr; }
+  .mainStat h2 { font-size: 24px; }
+}

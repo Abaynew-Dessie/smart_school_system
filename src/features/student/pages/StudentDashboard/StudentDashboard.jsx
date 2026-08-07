@@ -20,6 +20,7 @@ import { AnnouncementsWidget } from '../../components/AnnouncementsWidget/Announ
 import { QuickLinksWidget } from '../../components/QuickLinksWidget/QuickLinksWidget';
 
 import styles from './StudentDashboard.module.css';
+import { getUTCFullDate, getUTCWeekday } from '../../../../utils/dateTime';
 
 const subjectIconMap = {
   Mathematics: 'Math',
@@ -34,7 +35,7 @@ const subjectIconMap = {
 export const StudentDashboard = () => {
   const { student, sidebarNav, statCards, quickLinks } = studentDashboardData;
 
-  const todayDay = student.date.split(' ')[0].replace(',', '');
+  const todayDay = getUTCWeekday();
 
   const timetable = initialTimetableData.weeklySchedule[todayDay]
     ? initialTimetableData.weeklySchedule[todayDay].map((slot, idx) => ({
@@ -74,8 +75,8 @@ export const StudentDashboard = () => {
     id: c.id,
     subject: c.name,
     date: c.term,
-    grade: c.letterGrade,
-    percentage: `${c.percentage}%`
+    grade: `${c.percentage}%`,
+    percentage: "Out of 100%"
   }));
 
   const announcements = initialAnnouncementsData.map((a) => ({
@@ -96,10 +97,10 @@ export const StudentDashboard = () => {
           {/* Header Greeting */}
           <div className={styles.headerTitle}>
             <div>
-              <h2>Good Morning, {student.name.split(' ')[0]}! 👋</h2>
+              <h2>Good Morning, {student.name.split(' ')[0]}!</h2>
               <p>Here's what's happening with your academic journey today.</p>
             </div>
-            <div className={styles.dateBadge}>📅 {student.date}</div>
+            <div className={styles.dateBadge}>📅 {getUTCFullDate()}</div>
           </div>
 
           {/* Stat Cards */}

@@ -1,88 +1,68 @@
-import { useState } from "react";
-import { Bell, CheckCheck } from "lucide-react";
+import { CheckCheck, ChevronRight } from "lucide-react";
 import styles from "./TeacherHeader.module.css";
-import { initialNotifications, notifIcon } from "./TeacherHeaderNotificationsData";
+import { noticesStore } from "../../../admin/data/noticesStore";
 
-export const HeaderNotifications = ({ open, onToggle, onClose, onSelectTab, onShowToast }) => {
-  const [notifications, setNotifications] = useState(initialNotifications);
-  const unreadCount = notifications.filter((n) => n.unread).length;
-
+export const HeaderNotificationsPanel = ({
+  announcements,
+  unreadCount,
+  onClose,
+  onSelectTab,
+  onShowToast,
+}) => {
   const handleNotificationClick = (id) => {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, unread: false } : n)),
-    );
-    const target = notifications.find((n) => n.id === id);
+    noticesStore.markAnnouncementRead(id, "teacher");
     onClose();
-    if (target) onSelectTab(target.tab);
+    onSelectTab("announcements");
   };
 
   const markAllRead = () => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
-    onShowToast("All notifications marked as read");
+    noticesStore.markAllAnnouncementsRead("teacher");
+    onShowToast("All announcements marked as read");
   };
 
   return (
-    <div className={styles.notifWrap}>
-      <button
-        className={`${styles.iconBtn} ${open ? styles.activeIcon : ""}`}
-        onClick={onToggle}
-        aria-label="Notifications"
-      >
-        <Bell size={18} />
-        {unreadCount > 0 && <span className={styles.badge}>{unreadCount}</span>}
-      </button>
+    <div className={styles.dropdownPanel}>
+      <div className={styles.dropdownHeader}>
+        <h4>Notifications</h4>
+        {unreadCount > 0 ? (
+          <button className={styles.dropdownMarkAll} onClick={markAllRead}>
+            <CheckCheck size={13} /> Mark all read
+          </button>
+        ) : (
+          <span className={styles.dropdownClear}>All caught up</span>
+        )}
+      </div>
 
-      {open && (
-        <div className={styles.notifDropdown}>
-          <div className={styles.notifHeader}>
-            <div>
-              <h4 className={styles.notifTitle}>Notifications</h4>
-              <span className={styles.notifCount}>
-                {unreadCount > 0 ? `${unreadCount} unread` : "All caught up"}
+      <div className={styles.dropdownList}>
+        {announcements.map((item) => (
+          <button
+            key={item.id}
+            className={styles.notificationItem}
+            onClick={() => handleNotificationClick(item.id)}
+          >
+            {!item.read && <span className={styles.notificationDot} />}
+            <div className={styles.notificationText}>
+              <h5>{item.title}</h5>
+              <p>{item.shortSummary}</p>
+              <span className={styles.dropdownTime}>
+                {item.date} • {item.time}
               </span>
             </div>
-            {unreadCount > 0 && (
-              <button className={styles.markReadBtn} onClick={markAllRead}>
-                <CheckCheck size={14} /> Mark all read
-              </button>
-            )}
-          </div>
-          <div className={styles.notifList}>
-            {notifications.map((notif) => (
-              <button
-                key={notif.id}
-                className={`${styles.notifItem} ${notif.unread ? styles.unreadItem : ""}`}
-                onClick={() => handleNotificationClick(notif.id)}
-              >
-                <span
-                  className={`${styles.notifIcon} ${styles[`notifIcon${notif.type[0].toUpperCase()}${notif.type.slice(1)}`]}`}
-                >
-                  {notifIcon(notif.type)}
-                </span>
-                <span className={styles.notifContent}>
-                  <span className={styles.notifTitleText}>
-                    {notif.title}
-                    {notif.unread && <span className={styles.unreadDot} />}
-                  </span>
-                  <span className={styles.notifDesc}>{notif.description}</span>
-                  <span className={styles.notifTime}>{notif.time}</span>
-                </span>
-              </button>
-            ))}
-          </div>
-          <button
-            className={styles.viewAllBtn}
-            onClick={() => {
-              onClose();
-              onSelectTab("messages");
-            }}
-          >
-            View all activity
           </button>
-        </div>
-      )}
+        ))}
+      </div>
+
+      <button
+        className={styles.dropdownFooter}
+        onClick={() => {
+          onClose();
+          onSelectTab("announcements");
+        }}
+      >
+        View All Announcements <ChevronRight size={16} />
+      </button>
     </div>
   );
 };
 
-export default HeaderNotifications;
+export default HeaderNotificationsPanel;

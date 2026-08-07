@@ -60,3 +60,10 @@
   line-height: 1.6;
   margin: 0;
 }
+
+@media (max-width: 480px) {
+  .faqSection { padding: 24px 16px; }
+  .faqSection h2 { font-size: 20px; }
+  .questionBtn { padding: 14px 16px; font-size: 14px; }
+  .answerBox { padding: 14px 16px; }
+}

@@ -28,10 +28,11 @@ export const AcademicRulesTab = ({ rules, onChange }) => {
           value={rules.gradingScale}
           onChange={(e) => onChange('gradingScale', e.target.value)}
         >
-          <option value="Letter Grade (A, B, C, D, F)">Letter Grade (A, B, C, D, F)</option>
           <option value="Percentage (0-100%)">Percentage (0-100%)</option>
-          <option value="GPA (4.0 Scale)">GPA (4.0 Scale)</option>
         </select>
+        <span className={styles.hint}>
+          This school uses a numeric 0–100% grading scale (no letter grades or 4.0 GPA).
+        </span>
       </div>
       <div className={styles.field}>
         <label>Minimum Passing Grade (%)</label>

@@ -3,7 +3,7 @@
   top: 0;
   left: 0;
   bottom: 0;
-  width: 240px;
+  width: var(--teacher-sidebar-width, 240px);
   background-color: #0f172a;
   color: #94a3b8;
   display: flex;
@@ -13,6 +13,7 @@
   flex-shrink: 0;
   box-shadow: 2px 0 8px rgba(0, 0, 0, 0.06);
   z-index: 50;
+  transition: width 0.2s ease;
 }
 
 .brand {
@@ -23,11 +24,15 @@
   border-bottom: 1px solid #1e293b;
 }
 
+.brandText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
 .logoBox {
   width: 38px;
   height: 38px;
-  background-color: #2563eb;
-  color: #ffffff;
   border-radius: 9px;
   display: flex;
   align-items: center;
@@ -40,11 +45,37 @@
   font-weight: 700;
   color: #ffffff;
   line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .brandTag {
   font-size: 11px;
   color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.collapseBtn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  background: #1e293b;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.collapseBtn:hover {
+  background: #334155;
+  color: #ffffff;
 }
 
 .navMenu {
@@ -70,6 +101,20 @@
   transition: all 0.15s ease;
   width: 100%;
   text-align: left;
+  white-space: nowrap;
+}
+
+.navIcon {
+  display: flex;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .navItem:hover {
@@ -80,6 +125,23 @@
 .active {
   background-color: #2563eb;
   color: #ffffff !important;
+}
+
+.badge {
+  margin-left: auto;
+  background-color: #ef4444;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .bottomNav {
@@ -97,4 +159,117 @@
 .logout:hover {
   background-color: #451a1a;
   color: #fca5a5;
+}
+
+.sidebar.collapsed {
+  width: var(--teacher-sidebar-width, 64px);
+}
+
+.sidebar.collapsed .brand {
+  justify-content: center;
+}
+
+.sidebar.collapsed .brandText,
+.sidebar.collapsed .brandName,
+.sidebar.collapsed .brandTag,
+.sidebar.collapsed .logoBox {
+  display: none;
+}
+
+.sidebar.collapsed .collapseBtn {
+  margin: 0;
+}
+
+.sidebar.collapsed .navItem {
+  justify-content: center;
+  padding: 10px;
+}
+
+.sidebar.collapsed .navIcon {
+  position: relative;
+}
+
+.sidebar.collapsed .label {
+  display: none;
+}
+
+.sidebar.collapsed .badge {
+  position: absolute;
+  top: -6px;
+  right: -9px;
+  margin-left: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 9px;
+  border-radius: 8px;
+}
+
+.mobileCloseBtn {
+  display: none;
+}
+
+.backdrop {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 260px;
+    z-index: 120;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: none;
+  }
+
+  .sidebar.mobileOpen {
+    transform: translateX(0);
+    box-shadow: 0 0 40px rgba(15, 23, 42, 0.35);
+  }
+
+  .mobileCloseBtn {
+    display: flex;
+    position: absolute;
+    top: 16px;
+    right: 12px;
+    z-index: 5;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    cursor: pointer;
+  }
+
+  .mobileCloseBtn:hover {
+    color: #ffffff;
+    background: #334155;
+  }
+
+  .sidebar.mobileOpen .mobileCloseBtn {
+    color: #ffffff;
+  }
+
+  .sidebar .brand {
+    padding-right: 44px;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 99;
+  }
+
+  .backdropVisible {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }

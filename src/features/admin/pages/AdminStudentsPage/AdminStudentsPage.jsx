@@ -6,6 +6,7 @@ import { usePersistentState } from '../../../../hooks/usePersistentState';
 // Data
 import { initialAdminStudentsData, gradeOptions } from '../../data/adminStudentsData';
 import { adminDashboardData } from '../../data/adminDashboardData';
+import { getUTCDateString } from '../../../../utils/dateTime';
 
 // Shared Layout
 import { AdminSidebar } from '../../components/AdminSidebar/AdminSidebar';
@@ -86,7 +87,7 @@ export const AdminStudentsPage = () => {
         id: `std-${Date.now()}`,
         status: 'Active',
         monthlyFeeStatus: 'Pending',
-        enrollmentDate: new Date().toISOString().split('T')[0]
+        enrollmentDate: getUTCDateString()
       };
       setStudents((prev) => [newStd, ...prev]);
     }

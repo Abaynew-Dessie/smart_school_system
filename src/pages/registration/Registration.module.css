@@ -146,4 +146,26 @@
   .mainContainer {
     flex-direction: column;
   }
+
+  .contentArea {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pageWrapper {
+    padding: 12px 12px 32px;
+  }
+
+  .brandText h1 {
+    font-size: 15px;
+  }
+
+  .brandTitle h2 {
+    font-size: 15px;
+  }
+
+  .contentArea {
+    padding: 20px 16px;
+  }
 }

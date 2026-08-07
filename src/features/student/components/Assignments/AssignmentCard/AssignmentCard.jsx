@@ -1,14 +1,15 @@
 import React from 'react';
 import { Download, Upload, RefreshCw, Calendar, FileText, Award, CheckCircle2, Clock } from 'lucide-react';
 import styles from './AssignmentCard.module.css';
+import { parseUTCDate } from '../../../../../utils/dateTime';
 
 export const AssignmentCard = ({ assignment, onSubmitClick }) => {
   const isPending = assignment.status === "Pending";
   const isSubmitted = assignment.status === "Submitted";
   const isGraded = assignment.status === "Graded";
 
-  // Check if current date is before deadline
-  const isBeforeDeadline = new Date() < new Date(assignment.dueDate);
+  // Check if current UTC date is before deadline
+  const isBeforeDeadline = new Date() < parseUTCDate(assignment.dueDate);
 
   return (
     <div className={styles.card}>

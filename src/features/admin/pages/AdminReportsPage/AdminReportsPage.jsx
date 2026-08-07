@@ -6,6 +6,7 @@ import { usePersistentState } from '../../../../hooks/usePersistentState';
 // Data
 import { reportCategories, initialExportHistory } from '../../data/adminReportsData';
 import { adminDashboardData } from '../../data/adminDashboardData';
+import { getUTCDateString } from '../../../../utils/dateTime';
 
 // Shared Layout
 import { AdminSidebar } from '../../components/AdminSidebar/AdminSidebar';
@@ -26,7 +27,7 @@ export const AdminReportsPage = () => {
       id: `exp-${Date.now()}`,
       ...reportData,
       generatedBy: "System Admin",
-      date: new Date().toISOString().split('T')[0],
+      date: getUTCDateString(),
       status: "Ready"
     };
     setHistory((prev) => [newEntry, ...prev]);

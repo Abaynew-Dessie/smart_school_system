@@ -11,18 +11,16 @@ export const HeaderSearchDropdown = ({
 }) => {
   if (results.length === 0) {
     return (
-      <div className={styles.searchDropdown}>
-        <div className={styles.noResults}>
-          <Search size={20} />
-          <span>No results for "{query}"</span>
-          <small>Try a different keyword or navigate from the menu.</small>
-        </div>
+      <div className={styles.noResults}>
+        <Search size={20} />
+        <span>No results for "{query}"</span>
+        <small>Try a different keyword or navigate from the menu.</small>
       </div>
     );
   }
 
   return (
-    <div className={styles.searchDropdown}>
+    <>
       <div className={styles.dropdownLabel}>
         {results.length} result{results.length > 1 ? "s" : ""} found
       </div>
@@ -33,8 +31,16 @@ export const HeaderSearchDropdown = ({
           onMouseEnter={() => onHighlight(idx)}
           onClick={() => onSelect(item)}
         >
-          <span className={styles.resultIcon}>
-            {categoryIcon(item.category)}
+          <span
+            className={
+              item.student ? styles.resultAvatarWrap : styles.resultIcon
+            }
+          >
+            {item.student ? (
+              <img src={item.student.avatar} alt={item.title} />
+            ) : (
+              categoryIcon(item.category)
+            )}
           </span>
           <span className={styles.resultText}>
             <span className={styles.resultTitle}>{item.title}</span>
@@ -48,7 +54,7 @@ export const HeaderSearchDropdown = ({
         <span>↵ to select</span>
         <span>esc to close</span>
       </div>
-    </div>
+    </>
   );
 };
 

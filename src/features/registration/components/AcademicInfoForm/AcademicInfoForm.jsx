@@ -2,22 +2,63 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { GraduationCap, ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { SchoolLogo } from "../../../../components/common/SchoolLogo/SchoolLogo";
 import styles from "./AcademicInfoForm.module.css";
 
-const academicInfoSchema = z.object({
-  applyingGrade: z
-    .string()
-    .min(1, "Please select the grade you are applying for"),
-  academicYear: z.string().min(1, "Please select academic year"),
-  previousSchool: z.string().min(2, "Previous school name is required"),
-  schoolAddress: z.string().min(2, "School address is required"),
-  lastGradeCompleted: z.string().min(1, "Please select last grade completed"),
-  yearCompleted: z.string().min(1, "Year completed is required"),
-  gpa: z.string().min(1, "GPA or average score is required"),
-  programTrack: z.string().min(1, "Please select program track"),
-  additionalInfo: z.string().optional(),
-});
+const gradeNumber = (grade) => {
+  const match = String(grade).match(/(\d+)/);
+  return match ? parseInt(match[1], 10) : null;
+};
+
+const academicInfoSchema = z
+  .object({
+    applyingGrade: z
+      .string()
+      .min(1, "Please select the grade you are applying for"),
+    academicYear: z
+      .string()
+      .min(1, "Academic year is required")
+      .regex(/^\d{4}$/, "Use the format e.g. 2026"),
+    previousSchool: z.string().min(2, "Previous school name is required"),
+    schoolAddress: z.string().min(2, "School address is required"),
+    lastGradeCompleted: z.string().min(1, "Please select last grade completed"),
+    yearCompleted: z
+      .string()
+      .min(1, "Year completed is required")
+      .regex(/^\d{4}$/, "Use the format e.g. 2026"),
+    gpa: z.string().min(1, "Average score is required"),
+    programTrack: z.string().min(1, "Please select program track"),
+    additionalInfo: z.string().optional(),
+  })
+  .superRefine((data, ctx) => {
+    const lastGrade = gradeNumber(data.lastGradeCompleted);
+    const applyGrade = gradeNumber(data.applyingGrade);
+
+    if (lastGrade !== null && applyGrade !== null) {
+      if (applyGrade > lastGrade + 1) {
+        ctx.addIssue({
+          path: ["applyingGrade"],
+          message: `The next grade after Grade ${lastGrade} is Grade ${lastGrade + 1}. If the student did not pass last year, select Grade ${lastGrade} to repeat it.`,
+        });
+      } else if (applyGrade < lastGrade) {
+        ctx.addIssue({
+          path: ["applyingGrade"],
+          message: `The applying grade cannot be lower than the last grade completed (Grade ${lastGrade}).`,
+        });
+      }
+    }
+
+    const completedYear = parseInt(data.yearCompleted, 10);
+    const applyYear = parseInt(data.academicYear, 10);
+
+    if (!Number.isNaN(completedYear) && !Number.isNaN(applyYear) && applyYear !== completedYear + 1) {
+      ctx.addIssue({
+        path: ["academicYear"],
+        message: `The academic year you apply for must be the year after the year completed (${data.yearCompleted} → ${completedYear + 1}).`,
+      });
+    }
+  });
 
 export const AcademicInfoForm = ({ initialValues = {}, onNext, onBack }) => {
   const {
@@ -51,7 +92,7 @@ export const AcademicInfoForm = ({ initialValues = {}, onNext, onBack }) => {
           </p>
         </div>
         <div className={styles.headerIconWrapper}>
-          <GraduationCap size={24} className={styles.headerIcon} />
+          <SchoolLogo size={26} />
         </div>
       </div>
 
@@ -76,26 +117,30 @@ export const AcademicInfoForm = ({ initialValues = {}, onNext, onBack }) => {
               {errors.applyingGrade.message}
             </span>
           )}
+          <span className={styles.hint}>
+            Must be one grade above your last completed grade. Select the same
+            grade if the student did not pass last year.
+          </span>
         </div>
 
         {/* Academic Year */}
         <div className={styles.fieldGroup}>
           <label className={styles.label}>Academic Year *</label>
-          <select
-            className={`${styles.select} ${errors.academicYear ? styles.inputError : ""}`}
+          <input
+            type="text"
+            className={`${styles.input} ${errors.academicYear ? styles.inputError : ""}`}
+            placeholder="e.g. 2026"
             {...register("academicYear")}
-          >
-            <option value="" disabled>
-              Select academic year
-            </option>
-            <option value="2025/2026">2025/2026</option>
-            <option value="2026/2027">2026/2027</option>
-          </select>
+          />
           {errors.academicYear && (
             <span className={styles.errorMsg}>
               {errors.academicYear.message}
             </span>
           )}
+          <span className={styles.hint}>
+            Must be the year after the year completed above (e.g. completed
+            2025 → 2026).
+          </span>
         </div>
 
         {/* Previous School Name */}
@@ -158,7 +203,7 @@ export const AcademicInfoForm = ({ initialValues = {}, onNext, onBack }) => {
           <input
             type="text"
             className={`${styles.input} ${errors.yearCompleted ? styles.inputError : ""}`}
-            placeholder="e.g. 2024/2025"
+            placeholder="e.g. 2026"
             {...register("yearCompleted")}
           />
           {errors.yearCompleted && (
@@ -168,13 +213,13 @@ export const AcademicInfoForm = ({ initialValues = {}, onNext, onBack }) => {
           )}
         </div>
 
-        {/* GPA / Average Score */}
+        {/* Average Score */}
         <div className={styles.fieldGroup}>
-          <label className={styles.label}>GPA / Average Score *</label>
+          <label className={styles.label}>Average Score (%) *</label>
           <input
             type="text"
             className={`${styles.input} ${errors.gpa ? styles.inputError : ""}`}
-            placeholder="e.g. 3.85 or 88.5%"
+            placeholder="e.g. 88.5%"
             {...register("gpa")}
           />
           {errors.gpa && (

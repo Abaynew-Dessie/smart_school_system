@@ -1,59 +1,71 @@
 import React, { useState } from "react";
 import styles from "./Messages.module.css";
-import { initialConversations } from "./MessagesData";
-import { ConversationList } from "./ConversationList";
-import { ChatWindow } from "./ChatWindow";
+import { PageHeader } from "../PageHeader/PageHeader";
+import { MessageSidebar } from "../../../student/components/Messages/MessageSidebar/MessageSidebar";
+import { MessageThread } from "../../../student/components/Messages/MessageThread/MessageThread";
+import { useTeacherThreads, teacherMessageStore } from "../../data/teacherMessageStore";
+import { formatTimeUTC } from "../../../../utils/dateTime";
 
 export const Messages = () => {
-  const [conversations, setConversations] = useState(initialConversations);
-  const [activeChat, setActiveChat] = useState(conversations[0]);
-  const [inputMessage, setInputMessage] = useState("");
+  const threads = useTeacherThreads();
+  const [activeThreadId, setActiveThreadId] = useState(() => {
+    const pending = teacherMessageStore.getPendingThreadId();
+    if (pending) {
+      teacherMessageStore.clearPendingThread();
+      return pending;
+    }
+    return threads[0]?.id;
+  });
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const handleSend = (e) => {
-    e.preventDefault();
-    if (!inputMessage.trim()) return;
+  const handleSelectThread = (threadId) => {
+    setActiveThreadId(threadId);
+    teacherMessageStore.markThreadRead(threadId);
+  };
 
+  const filteredThreads = threads.filter((t) => {
+    const matchesCategory =
+      activeCategory === "All" || t.category === activeCategory;
+    const matchesSearch =
+      t.senderName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      t.subject.toLowerCase().includes(searchQuery.toLowerCase());
+
+    return matchesCategory && matchesSearch;
+  });
+
+  const activeThread = threads.find((t) => t.id === activeThreadId);
+
+  const handleSendReply = (threadId, text) => {
     const newMsg = {
-      id: Date.now(),
+      id: `m-${Date.now()}`,
       sender: "You",
-      text: inputMessage,
-      time: "Just now",
+      time: formatTimeUTC(),
+      text: text,
     };
 
-    setConversations((prev) =>
-      prev.map((conv) =>
-        conv.id === activeChat.id
-          ? {
-              ...conv,
-              lastMsg: inputMessage,
-              time: "Just now",
-              messages: [...conv.messages, newMsg],
-            }
-          : conv
-      )
-    );
-    setActiveChat((prev) => ({
-      ...prev,
-      lastMsg: inputMessage,
-      time: "Just now",
-      messages: [...prev.messages, newMsg],
-    }));
-    setInputMessage("");
+    teacherMessageStore.sendReply(threadId, newMsg);
   };
 
   return (
-    <div className={styles.container}>
-      <ConversationList
-        conversations={conversations}
-        activeChat={activeChat}
-        onSelectChat={setActiveChat}
+    <div className={styles.page}>
+      <PageHeader
+        title="Messages"
+        subtitle="Communicate with students, parents, and staff"
       />
-      <ChatWindow
-        activeChat={activeChat}
-        inputMessage={inputMessage}
-        onInputChange={setInputMessage}
-        onSend={handleSend}
-      />
+      <div className={styles.container}>
+        <MessageSidebar
+          threads={filteredThreads}
+          activeThreadId={activeThreadId}
+          onSelectThread={handleSelectThread}
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+        />
+
+        <MessageThread thread={activeThread} onSendReply={handleSendReply} />
+      </div>
     </div>
   );
 };

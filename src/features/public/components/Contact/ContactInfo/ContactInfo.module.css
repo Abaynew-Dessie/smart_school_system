@@ -47,3 +47,16 @@
 @media (max-width: 640px) {
   .infoGrid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 1024px) {
+  .infoGrid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .infoGrid { grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 36px; }
+  .infoCard { padding: 20px; }
+}
+
+@media (max-width: 480px) {
+  .infoGrid { grid-template-columns: 1fr; }
+}

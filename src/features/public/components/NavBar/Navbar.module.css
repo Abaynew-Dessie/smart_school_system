@@ -119,3 +119,137 @@
 .applyBtn:hover {
   background-color: #d97706;
 }
+
+/* Hamburger toggle - hidden on desktop */
+.menuToggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #0f172a;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.menuToggle:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+/* Mobile collapsible panel */
+.mobileMenu {
+  display: none;
+  border-top: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.1);
+  padding: 8px 16px 20px 16px;
+  box-sizing: border-box;
+}
+
+.mobileNavLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileNavLink {
+  display: block;
+  padding: 14px 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #334155;
+  text-decoration: none;
+  border-bottom: 1px solid #f1f5f9;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.mobileNavLink:hover {
+  color: #0284c7;
+  padding-left: 12px;
+}
+
+.mobileActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.mobileLoginBtn,
+.mobileApplyBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.mobileLoginBtn {
+  background-color: #0f172a;
+  color: #ffffff;
+  border: 1px solid #0f172a;
+}
+
+.mobileApplyBtn {
+  background-color: #f59e0b;
+  color: #0f172a;
+  border: 1px solid #f59e0b;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 20px;
+  }
+  .navLinks {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+    height: 62px;
+  }
+
+  .brandTitle {
+    font-size: 16px;
+  }
+
+  .navLinks,
+  .actions {
+    display: none;
+  }
+
+  .menuToggle {
+    display: inline-flex;
+  }
+
+  .mobileMenuOpen {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .logoIcon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brandSubtitle {
+    font-size: 10px;
+  }
+
+  .mobileActions {
+    flex-direction: column;
+  }
+}

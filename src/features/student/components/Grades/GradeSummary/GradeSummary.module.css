@@ -51,22 +51,12 @@
   margin: 10px 0 2px 0;
 }
 
-.subBadge {
-  background: #2563eb;
-  color: #ffffff;
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-weight: 700;
-}
-
 .cardSubtext {
   font-size: 11px;
   color: #94a3b8;
 }
 
 .iconPrimary { color: #3b82f6; }
-.iconSuccess { color: #16a34a; }
 .iconWarning { color: #f59e0b; }
 .iconInfo { color: #0284c7; }
 

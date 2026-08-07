@@ -84,3 +84,11 @@
   color: #2563eb;
   font-weight: 600;
 }
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+  .table { min-width: 620px; }
+}

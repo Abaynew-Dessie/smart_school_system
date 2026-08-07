@@ -1,11 +1,11 @@
 import React from 'react';
 import { Megaphone, Calendar, User } from 'lucide-react';
-import { useNotices } from '../../../admin/data/noticesStore';
+import { useNotices, isApprovedNotice } from '../../../admin/data/noticesStore';
 import styles from './AnnouncementsSection.module.css';
 
 export const AnnouncementsSection = () => {
   const publicNotices = useNotices()
-    .filter((n) => n.visibility === 'Public')
+    .filter((n) => n.visibility === 'Public' && isApprovedNotice(n))
     .sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0))
     .slice(0, 5);
 

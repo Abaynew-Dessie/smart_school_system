@@ -117,3 +117,40 @@
   font-weight: 600;
   color: #64748b;
 }
+
+@media (max-width: 768px) {
+  .card {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .statsRow {
+    grid-template-columns: 1fr;
+  }
+
+  .bars {
+    justify-content: flex-start;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .barCol {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 16px;
+  }
+
+  .barTrack {
+    width: 20px;
+  }
+}

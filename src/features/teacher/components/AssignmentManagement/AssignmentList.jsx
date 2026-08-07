@@ -1,7 +1,8 @@
-import React from "react";
-import { Plus, Edit3, Trash2, Clock, Paperclip, Eye, BookOpen } from "lucide-react";
+import React, { useState } from "react";
+import { Plus, Search, Edit3, Trash2, Clock, Paperclip, Eye, BookOpen } from "lucide-react";
 import styles from "./AssignmentManagement.module.css";
 import { formatDate } from "./submissionMeta.jsx";
+import { PageHeader } from "../PageHeader/PageHeader";
 import SubmissionPreview from "./SubmissionPreview";
 
 export const AssignmentList = ({
@@ -11,23 +12,50 @@ export const AssignmentList = ({
   onDelete,
   onOpenReview,
 }) => {
+  const [query, setQuery] = useState("");
+
+  const filteredAssignments = assignments.filter((asn) => {
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    return `${asn.title} ${asn.description} ${asn.class}`
+      .toLowerCase()
+      .includes(q);
+  });
+
   return (
     <>
-      <div className={styles.header}>
-        <div>
-          <h2 className={styles.title}>Assignment Management</h2>
-          <p className={styles.subtitle}>
-            Create tasks, set deadlines, upload materials, and grade student
-            submissions
-          </p>
+      <PageHeader
+        title="Assignment Management"
+        subtitle="Create tasks, set deadlines, upload materials, and grade student submissions"
+        actions={
+          <button onClick={onOpenCreate}>
+            <Plus size={16} /> Create Assignment
+          </button>
+        }
+      />
+
+      <div className={styles.toolbarRow}>
+        <div className={styles.searchBox}>
+          <Search size={15} className={styles.searchIcon} />
+          <input
+            type="text"
+            className={styles.searchInput}
+            placeholder="Search assignments by title, class, or description..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
         </div>
-        <button className={styles.primaryBtn} onClick={onOpenCreate}>
-          <Plus size={16} /> Create Assignment
-        </button>
       </div>
 
-      <div className={styles.assignmentGrid}>
-        {assignments.map((asn) => (
+      {filteredAssignments.length === 0 ? (
+        <div className={styles.emptyState}>
+          <p>
+            No assignments found for &quot;{query.trim()}&quot;
+          </p>
+        </div>
+      ) : (
+        <div className={styles.assignmentGrid}>
+          {filteredAssignments.map((asn) => (
           <div key={asn.id} className={styles.card}>
             <div className={styles.cardHeader}>
               <span className={styles.classBadge}>{asn.class}</span>
@@ -85,8 +113,9 @@ export const AssignmentList = ({
               </button>
             </div>
           </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </>
   );
 };

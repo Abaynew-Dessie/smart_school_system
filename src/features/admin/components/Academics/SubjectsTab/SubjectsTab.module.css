@@ -161,3 +161,27 @@
 }
 
 .deleteBtn:hover { color: #dc2626; }
+
+@media (max-width: 768px) {
+  .formGrid {
+    flex-direction: column;
+  }
+
+  .formGrid input,
+  .formGrid select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .filterBar {
+    flex-wrap: wrap;
+  }
+
+  .filterBar select {
+    flex: 1 1 140px;
+  }
+
+  .table {
+    min-width: 520px;
+  }
+}

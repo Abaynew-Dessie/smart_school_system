@@ -75,4 +75,6 @@
   .searchBox {
     max-width: 100%;
   }
+  .filterTabs { overflow-x: auto; width: 100%; }
+  .tabBtn { white-space: nowrap; flex-shrink: 0; }
 }

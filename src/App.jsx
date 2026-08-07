@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { SidebarProvider } from './context/SidebarContext';
 
 // Auth Pages
 import { Login } from './pages/registration/Login';
@@ -15,6 +16,7 @@ import { AdminTeachersPage } from './features/admin/pages/AdminTeachersPage/Admi
 import { AdminRegistrationPage } from './features/admin/pages/AdminRegistrationPage/AdminRegistrationPage';
 import { AdminAcademicsPage } from './features/admin/pages/AdminAcademicsPage/AdminAcademicsPage';
 import { AdminNoticeboardPage } from './features/admin/pages/AdminNoticeboardPage/AdminNoticeboardPage';
+import { AdminMessagesPage } from './features/admin/pages/AdminMessagesPage/AdminMessagesPage';
 import { AdminReportsPage } from './features/admin/pages/AdminReportsPage/AdminReportsPage';
 import { AdminSettingsPage } from './features/admin/pages/AdminSettingsPage/AdminSettingsPage';
 
@@ -29,17 +31,18 @@ import { ComputerLabsPage } from './features/public/pages/ComputerLabsPage/Compu
 import { SportsArtsPage } from './features/public/pages/SportsArtsPage/SportsArtsPage';
 import { NewsPage } from './features/public/pages/NewsPage/NewsPage';
 import { ContactPage } from './features/public/pages/ContactPage/ContactPage';
+import { DeveloperTeamPage } from './features/public/pages/DeveloperTeamPage/DeveloperTeamPage';
 
 // Student Pages
 import { StudentDashboard } from './features/student/pages/StudentDashboard/StudentDashboard';
 import { StudentProfilePage } from './features/student/pages/StudentProfilePage/StudentProfilePage';
 import { StudentAssignmentsPage } from './features/student/pages/StudentAssignmentsPage/StudentAssignmentPage';
 import { StudentAttendancePage } from './features/student/pages/StudentAttendancePage/StudentAttendancePage';
-import { StudentGradesPage } from './features/student/pages/StudentGradesPage/StudentGradesPage';
 import { StudentTimetablePage } from './features/student/pages/StudentTimetablePage/StudentTimetablePage';
 import { StudentMessagesPage } from './features/student/pages/StudentMessagePage/StudentMessagePage';
 import { StudentAnnouncementsPage } from './features/student/pages/StudentAnnouncementsPage/StudentAnnouncementPage';
 import { StudentAcademicRecordsPage } from './features/student/pages/StudentAcademicRecordsPage/StudentAcademicRecordsPage';
+import { StudentStudyMaterialsPage } from './features/student/pages/StudentStudyMaterialsPage/StudentStudyMaterialsPage';
 import { UnderConstructionPage } from './features/student/pages/UnderConstructionPage/UnderConstructionPage';
 
 function ScrollToTop() {
@@ -54,7 +57,7 @@ function ScrollToTop() {
 
 function App() {
   return (
-    <>
+    <SidebarProvider>
       <ScrollToTop />
 
       <Routes>
@@ -72,6 +75,7 @@ function App() {
         <Route path="/admin/registration" element={<AdminRegistrationPage />} />
         <Route path="/admin/academics" element={<AdminAcademicsPage />} />
         <Route path="/admin/noticeboard" element={<AdminNoticeboardPage />} />
+        <Route path="/admin/messages" element={<AdminMessagesPage />} />
         <Route path="/admin/reports" element={<AdminReportsPage />} />
         <Route path="/admin/settings" element={<AdminSettingsPage />} />
 
@@ -86,26 +90,31 @@ function App() {
         <Route path="/academics/facilities/sports-arts" element={<SportsArtsPage />} />
         <Route path="/news" element={<NewsPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/developers" element={<DeveloperTeamPage />} />
 
         {/* Student Portal */}
         <Route path="/student" element={<StudentDashboard />} />
         <Route path="/student/profile" element={<StudentProfilePage />} />
         <Route path="/student/assignments" element={<StudentAssignmentsPage />} />
         <Route path="/student/attendance" element={<StudentAttendancePage />} />
-        <Route path="/student/grades" element={<StudentGradesPage />} />
         <Route path="/student/academic-records" element={<StudentAcademicRecordsPage />} />
         <Route path="/student/timetable" element={<StudentTimetablePage />} />
         <Route path="/student/messages" element={<StudentMessagesPage />} />
         <Route path="/student/announcements" element={<StudentAnnouncementsPage />} />
+        <Route path="/student/study-materials" element={<StudentStudyMaterialsPage />} />
         <Route path="/student/library" element={<UnderConstructionPage title="Library" />} />
         <Route path="/student/clubs" element={<UnderConstructionPage title="Clubs & Activities" />} />
         <Route path="/student/settings" element={<UnderConstructionPage title="Settings" />} />
+        <Route path="/student/fee-payment" element={<UnderConstructionPage title="Fee Payment" />} />
+        <Route path="/student/exam-schedule" element={<UnderConstructionPage title="Exam Schedule" />} />
+        <Route path="/student/transport" element={<UnderConstructionPage title="Transport" />} />
+        <Route path="/student/help-desk" element={<UnderConstructionPage title="Help Desk" />} />
 
         {/* Default */}
         <Route path="/" element={<Navigate to="/landing" replace />} />
         <Route path="*" element={<Navigate to="/landing" replace />} />
       </Routes>
-    </>
+    </SidebarProvider>
   );
 }
 

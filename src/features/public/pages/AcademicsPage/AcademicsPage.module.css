@@ -29,6 +29,24 @@
 .ctaBanner p { font-size: 14px; color: #94a3b8; margin: 0; }
 .ctaBtn { background: #0284c7; color: #ffffff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; }
 
+@media (max-width: 1024px) {
+  .pageTitle { font-size: 32px; }
+  .heroBanner { padding: 40px 20px 52px 20px; }
+  .mainContainer { padding: 40px 20px 64px 20px; }
+}
+
 @media (max-width: 768px) {
+  .heroBanner { padding: 36px 16px 44px 16px; }
+  .pageTitle { font-size: 28px; }
+  .pageSubtitle { font-size: 15px; }
+  .mainContainer { padding: 32px 16px 56px 16px; }
   .ctaBanner { flex-direction: column; gap: 16px; text-align: center; }
+  .ctaBanner h3 { font-size: 18px; }
+}
+
+@media (max-width: 480px) {
+  .heroBanner { padding: 28px 16px 36px 16px; }
+  .pageTitle { font-size: 24px; }
+  .pageSubtitle { font-size: 14px; }
+  .ctaBanner { padding: 24px 16px; }
 }

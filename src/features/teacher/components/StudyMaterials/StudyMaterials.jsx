@@ -1,7 +1,11 @@
 import React, { useState } from "react";
 import styles from "./StudyMaterials.module.css";
-import { classOptions, initialMaterials, formatSize } from "./StudyMaterialsData";
+import { classOptions, formatSize } from "./StudyMaterialsData";
 import { downloadMaterial, buildNewItem } from "./StudyMaterialsUtils";
+import {
+  useStudyMaterials,
+  studyMaterialsStore,
+} from "../../data/studyMaterialsStore";
 import { StudyMaterialsBanner } from "./StudyMaterialsBanner";
 import { StudyMaterialsStats } from "./StudyMaterialsStats";
 import { StudyMaterialsToolbar } from "./StudyMaterialsToolbar";
@@ -9,7 +13,7 @@ import { StudyMaterialsGrid } from "./StudyMaterialsGrid";
 import { StudyMaterialsModal } from "./StudyMaterialsModal";
 
 export const StudyMaterials = () => {
-  const [materials, setMaterials] = useState(initialMaterials);
+  const materials = useStudyMaterials();
   const [classFilter, setClassFilter] = useState("All Classes");
   const [search, setSearch] = useState("");
   const [showModal, setShowModal] = useState(false);
@@ -25,10 +29,7 @@ export const StudyMaterials = () => {
   const classCount = new Set(materials.map((m) => m.class)).size;
 
   const handleDelete = (id) => {
-    if (!window.confirm("Delete this material? Students will no longer be able to download it.")) return;
-    setMaterials((prev) => prev.filter((item) => item.id !== id));
-    setMessage({ text: "Material deleted successfully." });
-    setTimeout(() => setMessage(null), 3000);
+    studyMaterialsStore.deleteMaterial(id);
   };
 
   const handleDownload = (item) => downloadMaterial(item);
@@ -52,7 +53,7 @@ export const StudyMaterials = () => {
       return;
     }
     const newItem = buildNewItem(form);
-    setMaterials((prev) => [newItem, ...prev]);
+    studyMaterialsStore.addMaterial(newItem);
     setShowModal(false);
     setForm({ title: "", class: classOptions[1], file: null });
     setMessage({ text: `"${newItem.title}" uploaded successfully.` });

@@ -8,7 +8,7 @@
 
 .mainContent {
   flex: 1;
-  margin-left: 240px;
+  margin-left: var(--teacher-sidebar-width, 240px);
   display: flex;
   flex-direction: column;
   min-width: 0; /* Ensures flex container clips properly without overflowing */
@@ -24,6 +24,10 @@
 }
 
 @media (max-width: 768px) {
+  .mainContent {
+    margin-left: 0;
+  }
+
   .viewBody {
     padding: 16px;
   }

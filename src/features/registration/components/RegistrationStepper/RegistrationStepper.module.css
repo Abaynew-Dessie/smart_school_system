@@ -126,3 +126,22 @@
 .signinLink:hover {
   text-decoration: underline;
 }
+
+@media (max-width: 992px) {
+  .sidebar {
+    width: 100%;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    padding: 16px;
+  }
+  .stepList {
+    gap: 14px;
+  }
+  .stepSubtitle {
+    display: none;
+  }
+}

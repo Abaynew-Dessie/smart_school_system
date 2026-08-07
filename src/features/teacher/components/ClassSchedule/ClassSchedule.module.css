@@ -35,33 +35,30 @@
 
 .viewToggle {
   display: flex;
-  border: 1px solid #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 8px;
   overflow: hidden;
 }
 
 .viewBtn {
-  background: #ffffff;
   border: none;
-  padding: 8px 10px;
-  color: #64748b;
+  border-radius: 0;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 8px 12px;
+  color: #ffffff;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .viewBtn:hover {
-  background-color: #f8fafc;
+  background-color: rgba(255, 255, 255, 0.25);
 }
 
 .activeView {
-  background-color: #2563eb;
-  color: #ffffff;
-}
-
-.activeView:hover {
-  background-color: #2563eb;
+  background-color: #ffffff !important;
+  color: #2563eb !important;
 }
 
 .dayTabs {
@@ -227,4 +224,54 @@
 
 .clockIcon {
   color: #94a3b8;
+}
+
+/* ==========================================================================
+   Responsive (tablet & mobile)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .scheduleGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .listRow {
+    flex-wrap: wrap;
+  }
+
+  .cardFooter {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .headerActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .listRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .listRow .completeBtn {
+    width: 100%;
+  }
+
+  .cardFooter .completeBtn {
+    flex: 1;
+  }
 }

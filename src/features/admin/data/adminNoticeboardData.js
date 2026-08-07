@@ -37,3 +37,4 @@ export const initialNoticeboardData = [
 export const visibilityOptions = ["Public", "Private"];
 export const targetAudienceOptions = ["Students", "Teachers", "Both"];
 export const audienceOptions = ["Everyone", "Students", "Teachers", "Both"];
+export const statusOptions = ["Pending", "Approved"];

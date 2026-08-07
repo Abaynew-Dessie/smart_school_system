@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 // Data
-import { audienceOptions, visibilityOptions } from '../../data/adminNoticeboardData';
+import { audienceOptions, visibilityOptions, statusOptions } from '../../data/adminNoticeboardData';
 import { useNotices, noticesStore } from '../../data/noticesStore';
 import { adminDashboardData } from '../../data/adminDashboardData';
 
@@ -21,6 +21,7 @@ export const AdminNoticeboardPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [audienceFilter, setAudienceFilter] = useState('All Filter');
   const [visibilityFilter, setVisibilityFilter] = useState('All Filter');
+  const [statusFilter, setStatusFilter] = useState('All Filter');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Sorting & Filtering
@@ -33,8 +34,13 @@ export const AdminNoticeboardPage = () => {
         audienceFilter === 'All Filter' || n.targetAudience === audienceFilter;
       const matchesVisibility =
         visibilityFilter === 'All Filter' || n.visibility === visibilityFilter;
+      const matchesStatus =
+        statusFilter === 'All Filter' ||
+        (statusFilter === 'Approved'
+          ? n.status === 'Approved' || n.status === 'Published'
+          : n.status === statusFilter);
 
-      return matchesSearch && matchesAudience && matchesVisibility;
+      return matchesSearch && matchesAudience && matchesVisibility && matchesStatus;
     })
     .sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
 
@@ -47,6 +53,12 @@ export const AdminNoticeboardPage = () => {
 
   const handleDeleteNotice = (id) => {
     noticesStore.setNotices((prev) => prev.filter((n) => n.id !== id));
+  };
+
+  const handleApproveNotice = (id) => {
+    noticesStore.setNotices((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, status: 'Approved' } : n))
+    );
   };
 
   const handlePublishNotice = (newNotice) => {
@@ -108,6 +120,16 @@ export const AdminNoticeboardPage = () => {
                 <option key={opt} value={opt}>{opt}</option>
               ))}
             </select>
+
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+            >
+              <option value="All Filter">All Statuses</option>
+              {statusOptions.map((opt) => (
+                <option key={opt} value={opt}>{opt}</option>
+              ))}
+            </select>
           </div>
 
           {/* Notice Board Grid */}
@@ -119,6 +141,7 @@ export const AdminNoticeboardPage = () => {
                   notice={notice}
                   onTogglePin={handleTogglePin}
                   onDelete={handleDeleteNotice}
+                  onApprove={handleApproveNotice}
                 />
               ))
             ) : (

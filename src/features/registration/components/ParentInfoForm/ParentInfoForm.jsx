@@ -6,9 +6,6 @@ import { Users, ArrowLeft, ArrowRight } from "lucide-react";
 import styles from "./ParentInfoForm.module.css";
 
 const parentInfoSchema = z.object({
-  guardianType: z.enum(["Father", "Mother", "Other Guardian"], {
-    errorMap: () => ({ message: "Please select guardian type" }),
-  }),
   fullName: z.string().min(2, "Full name is required"),
   relationship: z.string().min(1, "Please select relationship to student"),
   phone: z.string().min(8, "Phone number is required"),
@@ -23,13 +20,10 @@ export const ParentInfoForm = ({ initialValues = {}, onNext, onBack }) => {
   const {
     register,
     handleSubmit,
-    setValue,
-    watch,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(parentInfoSchema),
     defaultValues: {
-      guardianType: initialValues.guardianType || "", // Set to empty so no radio is selected by default
       fullName: initialValues.fullName || "",
       relationship: initialValues.relationship || "",
       phone: initialValues.phone || "",
@@ -40,8 +34,6 @@ export const ParentInfoForm = ({ initialValues = {}, onNext, onBack }) => {
       emergencyPhone: initialValues.emergencyPhone || "",
     },
   });
-
-  const selectedGuardianType = watch("guardianType");
 
   return (
     <form onSubmit={handleSubmit(onNext)} className={styles.formContainer}>
@@ -60,32 +52,6 @@ export const ParentInfoForm = ({ initialValues = {}, onNext, onBack }) => {
       </div>
 
       <div className={styles.formGrid}>
-        {/* Guardian Type Radio Selection */}
-        <div className={`${styles.fieldGroup} ${styles.fullWidth}`}>
-          <label className={styles.label}>Guardian Type *</label>
-          <div className={styles.radioGroup}>
-            {["Father", "Mother", "Other Guardian"].map((type) => (
-              <label key={type} className={styles.radioOption}>
-                <input
-                  type="radio"
-                  name="guardianType"
-                  value={type}
-                  checked={selectedGuardianType === type}
-                  onChange={() =>
-                    setValue("guardianType", type, { shouldValidate: true })
-                  }
-                />
-                <span className={styles.radioLabelText}>{type}</span>
-              </label>
-            ))}
-          </div>
-          {errors.guardianType && (
-            <span className={styles.errorMsg}>
-              {errors.guardianType.message}
-            </span>
-          )}
-        </div>
-
         {/* Full Name */}
         <div className={styles.fieldGroup}>
           <label className={styles.label}>Full Name *</label>

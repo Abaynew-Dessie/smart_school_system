@@ -6,6 +6,7 @@ import { usePersistentState } from '../../../../hooks/usePersistentState';
 // Data
 import { initialAdminTeachersData, departmentOptions } from '../../data/adminTeachersData';
 import { adminDashboardData } from '../../data/adminDashboardData';
+import { getUTCDateString } from '../../../../utils/dateTime';
 
 // Shared Layout
 import { AdminSidebar } from '../../components/AdminSidebar/AdminSidebar';
@@ -62,7 +63,7 @@ export const AdminTeachersPage = () => {
         assignedSubjects: [],
         assignedClasses: [],
         status: 'Active',
-        joinDate: new Date().toISOString().split('T')[0]
+        joinDate: getUTCDateString()
       };
       setTeachers((prev) => [newTch, ...prev]);
     }

@@ -1141,3 +1141,94 @@
 .saveGradeBtn:hover {
   background-color: #047857;
 }
+
+/* ==========================================================================
+   7. Responsive (tablet & mobile)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .assignmentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbarRow {
+    align-items: stretch;
+  }
+
+  .searchBox {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .filterTabs {
+    flex-wrap: wrap;
+  }
+
+  .tableCard {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .table {
+    min-width: 820px;
+  }
+
+  .progressHeader {
+    flex-wrap: wrap;
+  }
+
+  .cardHeader {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .metaRow {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .statGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .formFooter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .formFooter button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .progressRight {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .modalFooter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .modalFooter button {
+    justify-content: center;
+  }
+}

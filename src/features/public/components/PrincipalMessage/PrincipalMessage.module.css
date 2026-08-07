@@ -92,3 +92,41 @@
     font-size: 26px;
   }
 }
+
+@media (max-width: 768px) {
+  .card {
+    padding: 24px;
+    gap: 28px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .image {
+    width: 180px;
+    height: 220px;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 20px 16px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .text {
+    font-size: 15px;
+  }
+
+  .moreBtn {
+    width: 100%;
+  }
+}

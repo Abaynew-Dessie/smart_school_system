@@ -1,20 +1,26 @@
 import React from "react";
-import { Pencil, Building2 } from "lucide-react";
+import { Camera, Building2 } from "lucide-react";
 import styles from "./TeacherProfile.module.css";
 
-export const ProfileBanner = ({ form, onEdit }) => (
+export const ProfileBanner = ({ form, onChangePhoto }) => (
   <div className={styles.banner}>
     <div className={styles.bannerTop}>
       <span className={styles.onlinePill}>
         <span className={styles.onlineDot} /> Active
       </span>
-      <button className={styles.editBtn} onClick={onEdit}>
-        <Pencil size={14} /> Edit Profile
-      </button>
     </div>
     <div className={styles.bannerMain}>
       <div className={styles.avatarWrap}>
         <img src={form.avatar} alt={form.name} className={styles.avatarLarge} />
+        <button
+          type="button"
+          className={styles.avatarEditBtn}
+          onClick={onChangePhoto}
+          aria-label="Change profile photo"
+          title="Change profile photo"
+        >
+          <Camera size={15} />
+        </button>
       </div>
       <div>
         <h2 className={styles.bannerName}>{form.name}</h2>

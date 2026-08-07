@@ -166,3 +166,18 @@
 }
 
 .deleteBtn:hover { color: #dc2626; border-color: #fca5a5; }
+
+@media (max-width: 768px) {
+  .formRow {
+    flex-direction: column;
+  }
+
+  .formRow input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .table {
+    min-width: 640px;
+  }
+}

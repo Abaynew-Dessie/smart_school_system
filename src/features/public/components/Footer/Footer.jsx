@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { GraduationCap, Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Code2, ArrowRight } from 'lucide-react';
 import { SocialIcons } from '../SocialIcons/SocialIcons';
+import { SchoolLogo } from '../../../../components/common/SchoolLogo/SchoolLogo';
 import styles from './Footer.module.css';
 
 export const Footer = () => {
@@ -11,7 +12,7 @@ export const Footer = () => {
         <div>
           <div className={styles.brand}>
             <div className={styles.logoIcon}>
-              <GraduationCap size={20} />
+              <SchoolLogo size={24} />
             </div>
             <div>
               <h4 className={styles.brandTitle}>Smart High School</h4>
@@ -28,6 +29,15 @@ export const Footer = () => {
           <ul className={styles.linkList}>
             <li><Link to="/about">About Us</Link></li>
             <li><Link to="/academics">Academics</Link></li>
+            <li className={styles.devLinkItem}>
+              <Link to="/developers" className={styles.devLink}>
+                <span className={styles.devLinkIcon}>
+                  <Code2 size={15} />
+                </span>
+                Meet the Developers
+                <ArrowRight size={14} className={styles.devLinkArrow} />
+              </Link>
+            </li>
           </ul>
         </div>
 

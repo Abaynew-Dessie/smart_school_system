@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, Calendar, User, Download, FileText } from 'lucide-react';
+import { downloadAnnouncementAttachment } from './announcementPdf';
 import styles from './AnnouncementModal.module.css';
 
 export const AnnouncementModal = ({ announcement, onClose }) => {
@@ -37,7 +38,10 @@ export const AnnouncementModal = ({ announcement, onClose }) => {
                       <span className={styles.fileName}>{file.name}</span>
                       <span className={styles.fileSize}>{file.size}</span>
                     </div>
-                    <button className={styles.downloadBtn} onClick={() => alert(`Downloading ${file.name}`)}>
+                    <button
+                      className={styles.downloadBtn}
+                      onClick={() => downloadAnnouncementAttachment(announcement, file)}
+                    >
                       <Download size={14} /> Download
                     </button>
                   </div>

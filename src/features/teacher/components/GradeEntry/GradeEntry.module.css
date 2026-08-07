@@ -27,6 +27,42 @@
   align-items: center;
 }
 
+.controlsBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.searchBox {
+  position: relative;
+  min-width: 240px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+}
+
+.searchInput {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 12px 8px 32px;
+  font-size: 12px;
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.searchInput:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
 .selectClass {
   padding: 8px 12px;
   border: 1px solid #cbd5e1;
@@ -103,32 +139,23 @@
   font-weight: 600;
 }
 
-.resetBtn {
-  background-color: #ffffff;
-  color: #475569;
-  border: 1px solid #cbd5e1;
-  padding: 8px 14px;
+.submitBtn {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
   border-radius: 8px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   display: flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
 }
 
-.resetBtn:hover {
-  background-color: #f8fafc;
-}
-
-.letterGrade {
-  display: inline-block;
-  background-color: #eff6ff;
-  color: #2563eb;
-  font-size: 12px;
-  font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 12px;
+.submitBtn:hover {
+  background-color: #1d4ed8;
 }
 
 .tableCard {
@@ -161,6 +188,13 @@
 .studentName {
   font-weight: 700;
   color: #0f172a;
+}
+
+.emptyCell {
+  text-align: center;
+  padding: 32px !important;
+  color: #94a3b8;
+  font-weight: 600;
 }
 
 .numInput {
@@ -246,4 +280,82 @@
 .configInput:focus {
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ==========================================================================
+   Responsive (tablet & mobile)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .headerRow {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .controlsBar {
+    gap: 8px;
+  }
+
+  .searchBox {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .selectClass {
+    flex: 1;
+  }
+
+  .configCard {
+    align-items: flex-start;
+  }
+
+  .configGrid {
+    gap: 10px;
+  }
+
+  .tableCard {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .table {
+    min-width: 720px;
+  }
+
+  .footerRow {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .configGrid {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .configItem {
+    justify-content: space-between;
+  }
+
+  .configInput {
+    width: 90px;
+  }
+
+  .exportBtn,
+  .saveBtn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .footerRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .submitBtn {
+    width: 100%;
+    justify-content: center;
+  }
 }

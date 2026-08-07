@@ -1,4 +1,5 @@
 import { Clock, CheckCircle, RotateCcw } from "lucide-react";
+import { parseUTCDate, formatDateTimeUTC } from "../../../../utils/dateTime";
 
 export const STATUS_META = {
   Pending: { label: "Pending", icon: Clock },
@@ -16,9 +17,9 @@ export const getInitials = (name) =>
 
 export const formatDate = (value) => {
   if (!value) return "-";
-  const parsed = new Date(value);
+  const parsed = parseUTCDate(value);
   if (Number.isNaN(parsed.getTime())) return value;
-  return parsed.toLocaleString([], {
+  return formatDateTimeUTC(parsed, {
     day: "2-digit",
     month: "short",
     hour: "2-digit",

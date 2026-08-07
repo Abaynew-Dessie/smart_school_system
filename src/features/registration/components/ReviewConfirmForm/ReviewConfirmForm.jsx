@@ -9,12 +9,12 @@ import {
   Edit3,
   FileText,
   FolderCheck,
-  GraduationCap,
   Mail,
   Send,
   User,
   Users,
 } from "lucide-react";
+import { SchoolLogo } from "../../../../components/common/SchoolLogo/SchoolLogo";
 import styles from "./ReviewConfirmForm.module.css";
 
 const isFile = (doc) => typeof File !== "undefined" && doc instanceof File;
@@ -41,6 +41,7 @@ const DOC_ENTRIES = [
   { key: "photo", label: "Passport Size Photo", accepts: "JPG / PNG" },
   { key: "birthCertificate", label: "Birth Certificate / ID", accepts: "PDF / JPG / PNG" },
   { key: "transcript", label: "Academic Transcript / Report Card", accepts: "PDF / JPG / PNG" },
+  { key: "paymentReceipt", label: "Payment Receipt", accepts: "PDF / JPG / PNG" },
 ];
 
 export const ReviewConfirmForm = ({
@@ -75,7 +76,6 @@ export const ReviewConfirmForm = ({
     }
     // Check Parent Info required fields
     if (
-      !parent.guardianType ||
       !parent.fullName ||
       !parent.relationship ||
       !parent.phone ||
@@ -96,7 +96,12 @@ export const ReviewConfirmForm = ({
       missing.push({ name: "Academic Information", step: 3 });
     }
     // Check Document required fields
-    if (!documents.photo || !documents.birthCertificate || !documents.transcript) {
+    if (
+      !documents.photo ||
+      !documents.birthCertificate ||
+      !documents.transcript ||
+      !documents.paymentReceipt
+    ) {
       missing.push({ name: "Uploaded Documents", step: 4 });
     }
 
@@ -347,10 +352,6 @@ export const ReviewConfirmForm = ({
             </div>
             <div className={styles.dataRows}>
               <div className={styles.dataRow}>
-                <span className={styles.label}>Guardian Type *</span>
-                {renderValue(parent.guardianType)}
-              </div>
-              <div className={styles.dataRow}>
                 <span className={styles.label}>Full Name *</span>
                 {renderValue(parent.fullName)}
               </div>
@@ -438,7 +439,7 @@ export const ReviewConfirmForm = ({
                 {renderValue(gradeCompleted)}
               </div>
               <div className={styles.dataRow}>
-                <span className={styles.label}>GPA / Average *</span>
+                <span className={styles.label}>Average Score (%) *</span>
                 {renderValue(academic.gpa)}
               </div>
               <div className={styles.dataRow}>
@@ -527,7 +528,7 @@ export const ReviewConfirmForm = ({
         <div className={styles.panelContent}>
           <div className={styles.graphicWrapper}>
             <div className={styles.capBg}>
-              <GraduationCap size={44} className={styles.capIcon} />
+              <SchoolLogo size={44} className={styles.capIcon} />
               <div className={styles.checkBadge}>
                 <CheckCircle2 size={18} />
               </div>

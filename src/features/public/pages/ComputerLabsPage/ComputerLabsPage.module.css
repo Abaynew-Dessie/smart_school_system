@@ -50,3 +50,28 @@
   .heroImage img { height: 220px; }
   .ctaBanner { flex-direction: column; gap: 16px; text-align: center; }
 }
+@media (max-width: 1024px) {
+  .pageTitle { font-size: 32px; }
+  .heroBanner { padding: 40px 20px 52px 20px; }
+  .mainContainer { padding: 32px 20px 64px 20px; }
+}
+@media (max-width: 768px) {
+  .heroBanner { padding: 36px 16px 44px 16px; }
+  .pageTitle { font-size: 28px; }
+  .pageSubtitle { font-size: 15px; }
+  .mainContainer { padding: 24px 16px 48px 16px; }
+  .heroImage img { height: 180px; }
+  .statsRow { gap: 12px; }
+  .statCard { padding: 16px; }
+  .overview { padding: 24px 20px; }
+  .highlightsSection { padding: 24px 20px; }
+  .sectionTitle { font-size: 20px; }
+  .ctaBanner h3 { font-size: 18px; }
+}
+@media (max-width: 480px) {
+  .heroBanner { padding: 28px 16px 36px 16px; }
+  .pageTitle { font-size: 24px; }
+  .pageSubtitle { font-size: 14px; }
+  .featuresGrid { grid-template-columns: 1fr; }
+  .ctaBanner { padding: 24px 16px; }
+}

@@ -583,3 +583,13 @@
     align-items: flex-end;
   }
 }
+
+@media (max-width: 480px) {
+  .blockActions {
+    align-items: stretch;
+  }
+  .actionBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}

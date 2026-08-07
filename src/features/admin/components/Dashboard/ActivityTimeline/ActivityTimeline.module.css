@@ -65,3 +65,22 @@
   font-size: 10px;
   color: #94a3b8;
 }
+
+@media (max-width: 768px) {
+  .card {
+    width: auto;
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 16px;
+  }
+
+  .iconDot {
+    width: 24px;
+    height: 24px;
+  }
+}

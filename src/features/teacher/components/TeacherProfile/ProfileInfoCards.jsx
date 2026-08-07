@@ -13,10 +13,11 @@ import {
 } from "lucide-react";
 import { ProfileDetailRow } from "./ProfileDetailRow";
 import styles from "./TeacherProfile.module.css";
+import { formatDateUTC } from "../../../../utils/dateTime";
 
 const formatDate = (date) => {
   if (!date) return "—";
-  return new Date(`${date}T00:00:00`).toLocaleDateString("en-US", {
+  return formatDateUTC(new Date(`${date}T00:00:00Z`), {
     month: "long",
     day: "numeric",
     year: "numeric",

@@ -90,3 +90,9 @@
 @media (max-width: 640px) {
   .rowGroup { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 480px) {
+  .formContainer { padding: 24px 16px; margin-bottom: 36px; }
+  .formContainer h2 { font-size: 21px; }
+  .submitBtn { width: 100%; justify-content: center; }
+}

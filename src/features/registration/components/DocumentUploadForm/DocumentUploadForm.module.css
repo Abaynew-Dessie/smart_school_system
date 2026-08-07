@@ -249,3 +249,24 @@
 .nextBtn:hover {
   background-color: #1d4ed8;
 }
+
+@media (max-width: 480px) {
+  .formHeader {
+    flex-direction: column;
+  }
+  .title {
+    font-size: 18px;
+  }
+  .uploadCard {
+    padding: 16px;
+  }
+  .actions {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+  .nextBtn,
+  .backBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}

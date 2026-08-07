@@ -5,3 +5,12 @@
 .icon { color: #0284c7; flex-shrink: 0; }
 
 @media (max-width: 640px) { .highlightsGrid { grid-template-columns: 1fr; } }
+
+@media (max-width: 1024px) {
+  .section { margin-bottom: 44px; }
+}
+
+@media (max-width: 480px) {
+  .section { padding: 24px 20px; }
+  .section h2 { font-size: 20px; }
+}
