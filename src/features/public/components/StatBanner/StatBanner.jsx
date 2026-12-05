@@ -1,22 +1,23 @@
 import React from 'react';
 import { GraduationCap, Users, UserCheck, BookOpen, Trophy } from 'lucide-react';
+import { landingData } from '../../data/landingData';
 import styles from './StatBanner.module.css';
 
-const stats = [
-  { icon: GraduationCap, number: '25+', label: 'Years of Excellence' },
-  { icon: Users, number: '1,250+', label: 'Students' },
-  { icon: UserCheck, number: '120+', label: 'Experienced Teachers' },
-  { icon: BookOpen, number: '20+', label: 'Academic Programs' },
-  { icon: Trophy, number: '98%', label: 'University Acceptance' },
-];
+const iconMap = {
+  graduation: GraduationCap,
+  users: Users,
+  userCheck: UserCheck,
+  bookOpen: BookOpen,
+  trophy: Trophy,
+};
 
 export const StatBanner = () => {
   return (
     <div className={styles.banner}>
-      {stats.map((stat, idx) => {
-        const Icon = stat.icon;
+      {landingData.stats.map((stat) => {
+        const Icon = iconMap[stat.icon];
         return (
-          <div key={idx} className={styles.statItem}>
+          <div key={stat.id} className={styles.statItem}>
             <Icon size={32} className={styles.icon} />
             <div>
               <div className={styles.number}>{stat.number}</div>

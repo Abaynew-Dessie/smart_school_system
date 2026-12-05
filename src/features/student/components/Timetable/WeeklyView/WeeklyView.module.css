@@ -1,0 +1,112 @@
+.gridCard {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 16px;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.gridTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.gridTable th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.timeHeader {
+  width: 140px;
+}
+
+.gridTable td {
+  border: 1px solid #e2e8f0;
+  padding: 8px;
+  vertical-align: top;
+  height: 90px;
+}
+
+.timeCell {
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.pLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.pTime {
+  font-size: 10px;
+  color: #64748b;
+}
+
+.slotCell {
+  width: 18%;
+}
+
+.classBlock {
+  height: 100%;
+  background: #f8fafc;
+  border-left: 3px solid #2563eb;
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.blue { border-left-color: #2563eb; background: #eff6ff; }
+.green { border-left-color: #16a34a; background: #f0fdf4; }
+.amber { border-left-color: #d97706; background: #fffbeb; }
+.purple { border-left-color: #9333ea; background: #faf5ff; }
+.rose { border-left-color: #e11d48; background: #fff1f2; }
+.emerald { border-left-color: #059669; background: #ecfdf5; }
+.orange { border-left-color: #ea580c; background: #fff7ed; }
+.indigo { border-left-color: #4f46e5; background: #eef2ff; }
+.pink { border-left-color: #db2777; background: #fdf2f8; }
+.cyan { border-left-color: #0891b2; background: #ecfeff; }
+
+.sTitle {
+  font-size: 12px;
+  color: #0f172a;
+}
+
+.sCode {
+  font-size: 10px;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.sDetail {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: #475569;
+}
+
+.freeSlot {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #cbd5e1;
+  font-style: italic;
+}

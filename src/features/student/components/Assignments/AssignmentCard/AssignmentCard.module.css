@@ -1,0 +1,206 @@
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.subjectBadge {
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 2px 0;
+}
+
+.teacher {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.statusGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.pending { background: #fff7ed; color: #ea580c; }
+.submitted { background: #eff6ff; color: #2563eb; }
+.graded { background: #f0fdf4; color: #16a34a; }
+
+.priorityBadge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+.high { background: #fef2f2; color: #ef4444; }
+.medium { background: #fef3c7; color: #d97706; }
+.low { background: #f0fdf4; color: #16a34a; }
+
+.description {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.attachmentBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  padding: 10px 14px;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.attachmentLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.downloadLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.downloadLink:hover {
+  text-decoration: underline;
+}
+
+.submissionMetaBox {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+}
+
+.submissionMetaHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #334155;
+}
+
+.metaIcon { color: #2563eb; }
+
+.submittedDate {
+  color: #64748b;
+  margin-left: 4px;
+}
+
+.submissionNotes {
+  margin: 4px 0 0 20px;
+  color: #64748b;
+  font-style: italic;
+}
+
+.gradeBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+.gradeIcon { color: #16a34a; flex-shrink: 0; margin-top: 2px; }
+
+.scoreText {
+  font-size: 14px;
+  color: #166534;
+}
+
+.feedbackText {
+  font-size: 12px;
+  color: #15803d;
+  margin: 4px 0 0 0;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.dateInfo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.actionButtons {
+  display: flex;
+  gap: 10px;
+}
+
+.submitBtn, .resubmitBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submitBtn {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.resubmitBtn {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+
+.resubmitBtn:hover {
+  background: #e2e8f0;
+}

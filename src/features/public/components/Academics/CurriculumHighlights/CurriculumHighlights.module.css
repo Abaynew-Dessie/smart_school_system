@@ -1,0 +1,7 @@
+.section { background: #ffffff; border-radius: 12px; padding: 32px; margin-bottom: 56px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+.section h2 { font-size: 22px; font-weight: 700; color: #0f172a; margin: 0 0 20px 0; }
+.highlightsGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #334155; font-weight: 500; }
+.icon { color: #0284c7; flex-shrink: 0; }
+
+@media (max-width: 640px) { .highlightsGrid { grid-template-columns: 1fr; } }
